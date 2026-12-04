@@ -90,7 +90,22 @@ main{width:min(calc(100vw - 14px),calc(100dvh * 1.50));gap:clamp(5px,.72dvh,9px)
  footer a{width:min(40%,calc(4.35dvh * 522 / 68),510px)}
  .doors{margin-inline:clamp(3px,.39vw,8px)}
 }
-</style></head><body data-revision="portal-mth-guardianes"><main>
+
+/* Give the whole portal the same landscape frame as the linked mini-apps.
+   The approved banner stays intact in the foreground. Its colours extend
+   behind it to fill the wider frame rather than scaling or cropping it. */
+@media (orientation:landscape){
+ main{width:min(calc(100vw - 14px),calc(100dvh * 1664 / 928));grid-template-rows:minmax(0, min(70dvh, 46.7vw)) minmax(0,1fr) auto}
+ .hero{position:relative;display:grid;place-items:center;min-height:0;isolation:isolate;overflow:hidden;background:#061719;container-type:size}
+ .hero::before{content:"";position:absolute;inset:-1% -2%;z-index:-2;background:url("./portal-media/portada-guardianes-v1.webp") center/100% 100% no-repeat;filter:blur(clamp(10px,1.4vw,27px)) brightness(.65) saturate(1.18)}
+ .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#02111698,transparent 21%,transparent 63%,#081b1c70)}
+ .hero img{position:absolute;inset:0;margin:auto;width:min(100%,212.558cqh);height:100%;object-fit:contain;mask-image:linear-gradient(90deg,transparent,#000 1.8% 98.2%,transparent)}
+ .doors{margin-inline:clamp(5px,.48vw,10px)}
+}
+@media (orientation:portrait) and (min-width:601px){
+ main{width:min(calc(100vw - 16px),calc(100dvh * .9),900px);height:calc(100dvh - 12px)}
+}
+</style></head><body data-revision="portal-mth-ancho-verificado"><main>
 <header class="hero"><img fetchpriority="high" src="./portal-media/portada-guardianes-v1.webp" alt="MTH Portal, +18. ¡Todo depende de ti! El futuro de los talentos hispanos. No vienes a participar. Vienes a ganar."></header>
 <nav aria-label="Accesos principales" class="doors"><a class="card" href="https://oceaunposeidon-bot.github.io/MEGA-TRIBU-HISPANA-MINI-APP-OFICIAL/"><img src="./portal-media/mega-tribu-v1.webp" alt=""><span class="copy"><strong>Mega Tribu <em>Hispana</em></strong><span>Talentos · Arenas · Formación</span></span><span class="arrow" aria-hidden="true">→</span></a><a class="card" href="https://oceaunposeidon-bot.github.io/POSEIDON-OCEANUS-MINI-APP-OFICIAL/"><img src="./portal-media/poseidon-v1.webp" alt=""><span class="copy"><strong>Poseidón <em>Oceanus</em></strong><span>Membresías · Beneficios</span></span><span class="arrow" aria-hidden="true">→</span></a><a class="card" href="https://t.me/DreamTeamSinFronteras"><img src="./portal-media/dream-team-v1.webp" alt=""><span class="copy"><strong>Dream <em>Team</em></strong><span>Hispanos sin fronteras</span></span><span class="arrow" aria-hidden="true">→</span></a></nav>
 <footer><a href="https://t.me/ApoloAureum_Bot?start=portal"><img src="./portal-media/unete-v1.jpeg" alt="Únete gratis"></a></footer>
