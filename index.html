@@ -409,29 +409,25 @@ footer .portal-join{width:min(37%,calc(5.8dvh * 522 / 68),480px)}
 </style>
 <style id="portal-encaje-conservador">
 body,html{margin:0;width:100%;min-width:0}
-body>main{box-sizing:border-box;--top-h:clamp(28px,4.3dvh,38px);--bottom-h:clamp(30px,5dvh,44px);--g:4px;width:min(calc(100vw - 8px),calc((100dvh - var(--top-h) - var(--bottom-h) - 18px)*1.82),1920px);height:calc(100dvh - 6px);max-height:none;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:var(--g);padding:0 0 3px;overflow:hidden}
-body>main:has(.portal-art[data-final="yes"]){width:min(calc(100vw - 8px),calc((100dvh - var(--top-h) - var(--bottom-h) - 18px)*2.00),1920px)}
+body>main{box-sizing:border-box;--top-h:clamp(28px,4.3dvh,38px);--bottom-h:clamp(30px,5dvh,44px);--g:clamp(5px,1.05vw,12px);width:min(calc(100vw - 8px),calc((100dvh - var(--top-h) - var(--bottom-h) - 18px)*1.82),1920px);height:calc(100dvh - 6px);max-height:none;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:var(--g);padding:0 0 3px;overflow:hidden}
 .hero{grid-template-rows:var(--top-h) auto;gap:0;margin:0;min-width:0}
 .paises-portada{height:var(--top-h);min-height:0;box-sizing:border-box;min-width:0}
 .portal-art{display:block;width:100%;height:auto;aspect-ratio:2007/720;min-height:0}
-.portal-art[data-final="yes"]{aspect-ratio:2172/668}
-.doors{min-height:0;margin:0 4px;gap:var(--g);grid-template-rows:minmax(0,1fr);align-items:stretch}
-.doors .card{display:block;height:100%;min-height:0;aspect-ratio:auto;container-type:inline-size}
-.card-scene{display:block;position:absolute;inset:0;width:100%;height:100%;transform:none;max-width:none}
-.card-scene>img{width:100%;height:100%;object-fit:cover;object-position:center 48%}
+.doors{min-height:0;margin:0 var(--g);gap:var(--g);grid-template-rows:minmax(0,1fr);align-items:stretch}
+.doors .card{display:block;height:100%;min-height:0;aspect-ratio:auto;container-type:size}
+.card-scene{display:block;position:absolute;inset:auto;left:50%;top:50%;width:min(100cqw,calc(100cqh * 695 / 397));height:auto;aspect-ratio:695/397;transform:translate(-50%,-50%);max-width:100%}
+.card-scene>img{width:100%;height:100%;object-fit:contain;object-position:center}
 .doors .copy{position:absolute;inset:auto 0 0;padding:11% 3% 2.5%;text-align:center;background:linear-gradient(0deg,#050b0de8,#050b0d80 45%,transparent)}
 footer.portal-final-action{height:var(--bottom-h);padding:0;align-items:center}
 footer .portal-join{width:min(42%,calc(var(--bottom-h)*522/68),480px);height:auto;min-height:0}
 footer .portal-join img{width:100%;height:auto;max-height:var(--bottom-h)}
 @media(orientation:portrait){
-body>main,body>main:has(.portal-art[data-final="yes"]){width:calc(100vw - 6px);height:calc(100dvh - 6px);--top-h:clamp(43px,6dvh,61px);--bottom-h:clamp(32px,5dvh,46px)}
+body>main{width:calc(100vw - 6px);height:calc(100dvh - 6px);--top-h:clamp(43px,6dvh,61px);--bottom-h:clamp(32px,5dvh,46px);--g:5px}
 .paises-portada{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;gap:2px;padding:2px 5px}
 .paises-marca{overflow:hidden;text-overflow:ellipsis}
 .paises-lema{white-space:nowrap}
 .doors{grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr));margin:0 3px}
 .doors .card{width:100%;height:100%;min-height:0}
-.card-scene{inset:0;left:0;top:0;transform:none;width:100%;height:100%;aspect-ratio:auto}
-.card-scene>img{object-fit:cover;object-position:center 49%}
 .doors .copy{padding:8% 3% 2%;text-align:center}
 footer .portal-join{width:min(78%,calc(var(--bottom-h)*522/68),440px)}
 }
