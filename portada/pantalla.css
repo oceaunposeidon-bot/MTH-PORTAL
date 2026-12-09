@@ -540,3 +540,54 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .hero .hero-lead{font-size:clamp(14px,min(1.8vw,3dvh),23px)}
  .hero .hero-intro{font-size:clamp(13px,min(1.8vw,2.5dvh),20px)}
 }
+
+/* Editorial finish: a matching upper and lower rule, then the original art. */
+.masthead,.footer{
+ border-color:#be9a624f;
+ background:linear-gradient(90deg,#c9a16911 0%,#10171b48 33%,#11313238 78%,#10171b44);
+ padding-inline:clamp(6px,1.05vw,18px);
+}
+.masthead{padding-block:clamp(4px,.8dvh,9px);column-gap:clamp(5px,1.35vw,24px)}
+.masthead .brand{display:flex;align-items:center;gap:7px;letter-spacing:.09em}
+.brand-seal{width:clamp(19px,2vw,31px);aspect-ratio:1;flex:none}
+.flags{font-size:clamp(10px,1.18vw,18px);justify-self:center;width:min(100%,1040px)}
+.masthead .motto{color:#f0d5a4;font-size:clamp(12px,1.2vw,17px)}
+.footer{min-height:0;padding-block:clamp(5px,.8dvh,9px)}
+.footer .community,.footer .age{color:#f1d9af;font-size:clamp(11px,1.1vw,16px)}
+.footer .community::before{content:"";display:inline-block;width:5px;height:5px;margin-right:7px;vertical-align:.14em;transform:rotate(45deg);background:#caa267}
+.footer .age-label{display:inline-block;border:1px solid #be9a624d;padding:4px 7px;border-radius:2px}
+.footer .cta{min-height:42px;box-shadow:0 2px 10px #0006,inset 0 0 0 1px #ddb27180;border-color:#f0d299}
+.hero .hero-copy{text-shadow:0 1px 4px #000c,0 1px 12px #0009}
+@media (min-width:1025px) and (min-height:540px){
+ .hero .hero-panorama{background:linear-gradient(90deg,#141b1c 4%,#141b1c20 52%,#10171942 100%),url("tarima-premium.webp") right center / auto 100% no-repeat}
+ .hero .hero-panorama img{mask-image:linear-gradient(to right,#000 0%,#000 62%,transparent 100%)}
+ .hero::before{background:linear-gradient(90deg,transparent 35%,#070d1030 53%,#08101246 72%,#08101212)}
+}
+@media (max-width:1024px) and (orientation:portrait){
+ .masthead{grid-template-columns:minmax(0,1fr) auto;min-height:0;gap:4px;padding-block:4px}
+ .masthead .brand,.masthead .motto{display:flex;font-size:clamp(10px,3vw,14px)}
+ .masthead .motto{grid-column:2;grid-row:1;align-items:center}
+ .masthead .flags{grid-column:1/-1;grid-row:2;font-size:clamp(8px,3.05vw,16px)}
+ .footer{row-gap:4px}
+ .footer .cta{min-height:42px}
+ .footer .community,.footer .age{font-size:clamp(10px,2.75vw,14px)}
+ .footer .age-label{border:0;padding:0}
+ .hero::before{background:linear-gradient(90deg,transparent 40%,#0e11162b 54%,#0911143b 77%,#0a101229)}
+}
+@media (min-width:1025px) and (min-height:540px){
+ .hero .hero-panorama{
+  background-image:linear-gradient(90deg,#141b1c 6%,#141b1c18 60%,#10171936 100%),url("ambiente-publico.webp");
+  background-position:center,right bottom;
+  background-size:100% 100%,max(42%,48cqh) auto;
+  background-repeat:no-repeat;
+ }
+}
+@media (min-width:1025px) and (min-height:540px){
+ .hero .hero-panorama{background:none}
+ .hero .hero-panorama::before{
+  content:"";position:absolute;inset:0 0 0 auto;width:47%;
+  background:url("ambiente-publico.webp") center bottom / cover no-repeat;
+  mask-image:linear-gradient(to right,transparent,#000 37%);
+  opacity:.84;
+ }
+}
