@@ -591,3 +591,20 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   opacity:.84;
  }
 }
+
+/* Tight flag strip: keep every country, remove surplus vertical padding. */
+.masthead{min-height:0;padding-block:2px;row-gap:2px}
+.masthead .brand-seal{width:clamp(17px,1.7vw,25px)}
+.masthead .flags{line-height:1;align-self:center}
+.footer{padding-block:3px}
+@media (max-width:1024px) and (orientation:portrait){
+ .masthead{padding-block:2px;row-gap:1px}
+ .masthead .brand{gap:4px}
+ .masthead .brand-seal{width:15px}
+}
+@media (min-width:640px) and (max-width:1024px) and (orientation:portrait){
+ .masthead{grid-template-columns:auto minmax(0,1fr) auto;column-gap:8px}
+ .masthead .brand{grid-column:1;grid-row:1}
+ .masthead .flags{grid-column:2;grid-row:1;font-size:clamp(10px,1.7vw,15px)}
+ .masthead .motto{grid-column:3;grid-row:1}
+}
