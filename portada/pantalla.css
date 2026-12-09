@@ -486,3 +486,33 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .card.tribu{aspect-ratio:539/329}
  .card.poseidon{aspect-ratio:541/329}
 }
+
+/* Compact portrait: the photograph and complete three-poster row share the full width. */
+@media (max-width:1024px) and (orientation:portrait){
+ .screen{padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right))}
+ .portal-artwork{
+  --shared-width:100cqw;
+  grid-template-columns:minmax(0,1fr);
+  align-content:center;
+  gap:clamp(5px,1.25vw,10px);
+ }
+ .portal-artwork>.hero{width:100%;height:max(122px,calc(100cqw * .375))}
+ .portal-artwork>.cards{width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(3px,1.05vw,9px)}
+ .portal-artwork .hero .hero-copy{width:53%}
+ .portal-artwork .hero .hero-intro{font-size:clamp(9px,2.8vw,14px)}
+ .portal-artwork .card .card-seal{width:clamp(10px,4vw,29px);top:3px;right:3px}
+ .portal-artwork .card.dream::after{top:1px;right:1px;width:clamp(13px,5vw,34px);height:clamp(14px,5.4vw,36px)}
+}
+@media (max-width:1024px) and (orientation:portrait) and (min-aspect-ratio:4/5){
+ .portal-artwork>.hero{height:min(max(88px,calc(100cqw * .375)),48cqh)}
+ .portal-artwork .hero .hero-intro{font-size:clamp(8px,2vh,12px)}
+}
+@media (max-width:1024px) and (orientation:portrait) and (min-height:460px){
+ .screen{grid-template-rows:auto auto auto;align-content:center;gap:clamp(7px,1.3vh,14px)}
+ .portal-artwork{--shared-width:calc(100vw - max(8px,env(safe-area-inset-left)) - max(8px,env(safe-area-inset-right)));container-type:normal}
+ .portal-artwork>.hero{height:max(122px,calc(var(--shared-width)*.375))}
+ .portal-artwork .cards .card{place-self:start stretch}
+}
+@media (max-width:1024px) and (orientation:portrait) and (min-height:460px) and (min-aspect-ratio:4/5){
+ .portal-artwork>.hero{height:clamp(88px,38dvh,calc(var(--shared-width)*.375))}
+}
