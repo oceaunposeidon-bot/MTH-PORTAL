@@ -608,3 +608,21 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .masthead .flags{grid-column:2;grid-row:1;font-size:clamp(10px,1.7vw,15px)}
  .masthead .motto{grid-column:3;grid-row:1}
 }
+
+/* Use the empty desktop margins for a readable masthead and closing bar. */
+@media (min-width:1025px) and (min-height:540px){
+ .screen{padding-block:max(5px,var(--safe-top)) max(5px,var(--safe-bottom))}
+ .masthead{
+  min-height:clamp(39px,5.45dvh,58px);
+  grid-template-columns:auto minmax(0,1fr) auto;
+  padding-inline:clamp(9px,1vw,18px);
+  column-gap:clamp(11px,1.55vw,29px);
+ }
+ .masthead .brand{font-size:clamp(17px,1.35vw,27px);gap:8px}
+ .masthead .brand-seal{width:clamp(25px,2.13vw,42px)}
+ .masthead .motto{font-size:clamp(13px,1.07vw,21px)}
+ .masthead .flags{width:100%;font-size:clamp(11px,1.19vw,24px)}
+ .footer{padding-block:clamp(4px,.64dvh,7px);padding-inline:clamp(9px,1vw,18px)}
+ .footer .cta{width:clamp(285px,35vw,640px);min-height:clamp(45px,5.45dvh,59px);font-size:clamp(15px,1.25vw,25px)}
+ .footer .community,.footer .age{font-size:clamp(14px,1.06vw,21px)}
+}
