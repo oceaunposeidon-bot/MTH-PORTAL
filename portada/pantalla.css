@@ -38,7 +38,7 @@ button{color:inherit;font:inherit;cursor:pointer}
 #lightbox::backdrop{background:#05080bf0}
 .large{display:block;width:100%;height:100%;overflow:hidden}
 .close{position:absolute;right:8px;top:8px;width:44px;height:44px;border:1px solid var(--rule);border-radius:50%;background:#0b1114df;font-size:27px;line-height:1}
-@media(max-width:700px) and (orientation:portrait){
+@media(max-width:1024px) and (orientation:portrait){
  .screen{grid-template-rows:auto minmax(0,1.03fr) minmax(0,1.42fr) auto;gap:6px}
  .masthead{grid-template-columns:1fr 1fr;gap:4px;min-height:0;padding:3px 1px 5px}
  .brand,.motto{font-size:14px}
@@ -77,7 +77,7 @@ button{color:inherit;font:inherit;cursor:pointer}
 .wall-texture{position:absolute;inset:0 auto 0 0;width:56%;height:100%;z-index:-1;opacity:.22;overflow:hidden;mask-image:linear-gradient(90deg,#000 12%,#0006 64%,transparent)}
 .hero-art{mask-image:linear-gradient(90deg,transparent,#000 24%)}
 .portrait-large{display:none}
-@media(max-width:700px) and (orientation:portrait){.wall-texture{width:48%;opacity:.15}.hero-art{mask-image:linear-gradient(90deg,transparent,#000 20%)}.large:not(.portrait-large){display:none}.portrait-large{display:block}}
+@media(max-width:1024px) and (orientation:portrait){.wall-texture{width:48%;opacity:.15}.hero-art{mask-image:linear-gradient(90deg,transparent,#000 20%)}.large:not(.portrait-large){display:none}.portrait-large{display:block}}
 
 /* Compact portal: natural image framing and a separate reading area. */
 .screen{grid-template-rows:auto minmax(0,.92fr) minmax(0,1.07fr) auto}
@@ -101,7 +101,7 @@ button{color:inherit;font:inherit;cursor:pointer}
 .card-copy strong{font-size:clamp(14px,1.52vw,23px);line-height:1.06;text-transform:none}
 .card-copy small{font-size:clamp(10px,.95vw,14px);letter-spacing:.115em;line-height:1.06}
 .card-blurb{font-size:clamp(11px,1.05vw,15px);color:#e8dfd1;line-height:1.14}
-@media(max-width:700px) and (orientation:portrait){
+@media(max-width:1024px) and (orientation:portrait){
  .screen{grid-template-rows:auto minmax(0,.68fr) minmax(0,1.38fr) auto;gap:5px}
  .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  .hero-copy{padding:5px 2px 5px 7px}
@@ -132,7 +132,7 @@ button{color:inherit;font:inherit;cursor:pointer}
 @media(min-width:701px) and (min-height:551px){
  .screen{height:min(100dvh,830px);grid-template-rows:auto minmax(0,1fr) minmax(0,min(43dvh,calc(min(100vw,1700px)*.155 + 75px))) auto}
 }
-@media(min-width:381px) and (max-width:700px) and (orientation:portrait){
+@media(min-width:381px) and (max-width:1024px) and (orientation:portrait){
  .card{grid-template-columns:minmax(0,1.03fr) minmax(0,1fr)}
 }
 
@@ -147,7 +147,7 @@ button{color:inherit;font:inherit;cursor:pointer}
  .screen{height:min(100dvh,860px);grid-template-rows:auto minmax(0,1fr) minmax(0,min(40dvh,calc(min(100vw,1700px)*.203))) auto}
  .hero .hero-art{margin-inline:-2px 0}
 }
-@media(max-width:700px) and (orientation:portrait){
+@media(max-width:1024px) and (orientation:portrait){
  .screen{grid-template-rows:auto minmax(0,.71fr) minmax(0,1.55fr) auto}
  .hero{grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr)}
  .hero h1{font-size:clamp(22px,9.3vw,53px)}
@@ -157,7 +157,7 @@ button{color:inherit;font:inherit;cursor:pointer}
 @media(max-height:450px) and (orientation:landscape){.screen{grid-template-rows:auto minmax(0,1.05fr) minmax(0,1fr) auto}}
 
 /* In portrait, each frame follows the aspect of the approved card. */
-@media(max-width:700px) and (orientation:portrait){
+@media(max-width:1024px) and (orientation:portrait){
  .screen{grid-template-rows:auto clamp(100px,16dvh,140px) minmax(0,1fr) auto;gap:5px}
  .hero-copy{padding:4px 2px 4px 7px}
  .portal-label{margin-bottom:4px}
@@ -184,7 +184,7 @@ button{color:inherit;font:inherit;cursor:pointer}
 }
 
 .portrait-android{display:none}
-@media(max-width:700px) and (orientation:portrait){
+@media(max-width:1024px) and (orientation:portrait){
  .screen{grid-template-rows:auto clamp(106px,18.3dvh,158px) minmax(0,1fr) auto;gap:4px}
  .hero{display:block;background:radial-gradient(ellipse at 62% 60%,#122c30,#0d1519 58%,#0d1214 90%);isolation:isolate}
  .hero-art{position:absolute;inset:0 0 0 36%;z-index:-2;mask-image:linear-gradient(90deg,transparent,#000 28%)}
@@ -216,7 +216,7 @@ button{color:inherit;font:inherit;cursor:pointer}
 .frame-label{position:absolute;z-index:2;inset:auto 4px 0;display:grid;gap:3px;justify-items:center;padding:6px 0 clamp(5px,.95dvh,10px);color:#fff2db;text-align:center;text-shadow:0 2px 6px #000}
 .frame-label strong{font:600 clamp(12px,1.92vw,26px)/1 Georgia,serif}
 .frame-label small{font:700 clamp(8px,.97vw,14px)/1 Georgia,serif;color:#f5cf8b;letter-spacing:.18em}
-@media(max-width:700px) and (orientation:portrait){
+@media(max-width:1024px) and (orientation:portrait){
  .screen{grid-template-rows:auto minmax(0,1fr) minmax(0,min(63dvh,calc((100vw - 18px) * 1.37 + 8px))) auto;gap:4px}
  .hero-art{left:36%}
  .hero-copy{width:54%;padding:4px 0 3px 7px}
@@ -229,7 +229,7 @@ button{color:inherit;font:inherit;cursor:pointer}
  .frame-label strong{font-size:clamp(13px,4.3vw,22px)}
  .frame-label small{font-size:clamp(8px,2.55vw,12px)}
 }
-@media(max-height:610px) and (max-width:700px) and (orientation:portrait){
+@media(max-height:610px) and (max-width:1024px) and (orientation:portrait){
  .screen{grid-template-rows:auto minmax(0,1fr) minmax(0,60dvh) auto}
  .hero .hero-intro{margin-top:2px}.portal-label{margin-bottom:3px}
 }
@@ -248,7 +248,7 @@ button{color:inherit;font:inherit;cursor:pointer}
  body{display:grid;align-items:center}
  .screen{height:min(100dvh,calc(165px + 40vw),800px);grid-template-rows:auto minmax(0,1fr) minmax(0,min(34dvh,calc(min(100vw,1700px)*.186))) auto;gap:clamp(5px,.85dvh,9px)}
 }
-@media(max-width:700px) and (orientation:portrait){
+@media(max-width:1024px) and (orientation:portrait){
  .screen{height:100dvh;grid-template-rows:auto clamp(91px,15.4dvh,134px) minmax(0,1fr) auto}
  .hero-art{inset:0 46% 0 0;mask-image:linear-gradient(90deg,#000 0%,#000 69%,transparent 100%)}
  .hero::before{background:linear-gradient(270deg,#0b1215e6 0%,#0b1215ab 40%,#0b12151a 65%,transparent 79%)}
@@ -264,7 +264,7 @@ button{color:inherit;font:inherit;cursor:pointer}
 }
 .hero-art{top:5px;mask-image:linear-gradient(90deg,#000 0%,#000 68%,transparent 98%),linear-gradient(180deg,transparent,#000 5%);mask-composite:intersect}
 @media(min-width:701px){.hero-art{top:8px;right:48%}}
-@media(max-width:700px) and (orientation:portrait){.hero-art{top:2px}}
+@media(max-width:1024px) and (orientation:portrait){.hero-art{top:2px}}
 
 /* Keep the three approved tiles unchanged; reframe the owner’s photograph in the hero only. */
 .hero .hero-art{inset:0 55% 0 0;overflow:hidden;mask-image:none}
@@ -277,7 +277,7 @@ button{color:inherit;font:inherit;cursor:pointer}
  body{align-items:start}
  .screen{margin-top:min(3dvh,22px);height:min(calc(100dvh - min(3dvh,22px)),calc(165px + 40vw),800px)}
 }
-@media(max-width:700px) and (orientation:portrait){
+@media(max-width:1024px) and (orientation:portrait){
  .masthead{grid-template-columns:1fr;padding:2px 0 4px}
  .masthead .brand,.masthead .motto{display:none}
  .screen{grid-template-rows:auto clamp(100px,16.5dvh,137px) minmax(0,1fr) auto}
@@ -305,7 +305,7 @@ button{color:inherit;font:inherit;cursor:pointer}
  .hero .hero-art{width:42%}
  .hero .hero-copy{width:53%}
 }
-@media(max-width:700px) and (orientation:portrait){
+@media(max-width:1024px) and (orientation:portrait){
  .hero .hero-art{width:46%;right:auto}
  .hero .hero-copy{width:51%}
  .screen{grid-template-rows:auto clamp(112px,19dvh,151px) minmax(0,1fr) auto}
@@ -327,7 +327,7 @@ button{color:inherit;font:inherit;cursor:pointer}
  .hero .hero-copy{width:51%}
  .card{align-self:start;place-self:start stretch}
 }
-@media(max-width:700px) and (orientation:portrait){
+@media(max-width:1024px) and (orientation:portrait){
  .screen{grid-template-rows:auto clamp(105px,16.25dvh,145px) minmax(0,1fr) auto}
  .hero .hero-art{width:auto;right:0}
  .hero .hero-copy{width:52%}
@@ -357,7 +357,7 @@ button{color:inherit;font:inherit;cursor:pointer}
 .card .desktop-art{display:block}
 .card::before{display:none}
 .card{background:none;border:0;box-shadow:none}
-@media(max-width:700px) and (orientation:portrait){
+@media(max-width:1024px) and (orientation:portrait){
  .screen{grid-template-rows:auto clamp(122px,18dvh,157px) minmax(0,1fr) auto}
  .hero .hero-art{width:51%;right:auto;mask-image:linear-gradient(90deg,#000 0%,#000 80%,transparent 100%)}
  .hero .stage-original{height:100%;width:100%}
@@ -373,7 +373,7 @@ button{color:inherit;font:inherit;cursor:pointer}
 .hero .hero-panorama{inset:0;width:100%;height:100%;mask-image:none;overflow:hidden;border:none}
 .hero .hero-panorama img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;object-position:center 44%;display:block}
 .hero::before{background:linear-gradient(90deg,transparent 29%,#0e100f20 47%,#10101079 65%,#1010103d 100%)}
-@media(max-width:700px) and (orientation:portrait){
+@media(max-width:1024px) and (orientation:portrait){
  .hero .hero-panorama img{object-position:32% 50%}
  .hero::before{background:linear-gradient(90deg,transparent 31%,#1010102e 44%,#0e101073 64%,#0e101063 100%)}
 }
@@ -394,7 +394,7 @@ body{background:radial-gradient(ellipse at 22% 8%,#75462e69,transparent 46%),rad
 @media(min-width:701px) and (min-height:550px){
  .screen{height:min(calc(100dvh - min(4.5dvh,35px)),calc(254px + 34vw),820px)}
 }
-@media(max-width:700px) and (orientation:portrait){
+@media(max-width:1024px) and (orientation:portrait){
  .cards{padding:1px 0 0}
  .card.dream .card-seal{width:clamp(24px,9vw,39px)}
  .seal-name{font-size:clamp(7px,2.1vw,11px)}
@@ -409,13 +409,13 @@ body{background:radial-gradient(ellipse at 22% 8%,#75462e69,transparent 46%),rad
 .card.dream .desktop-art{width:100%}
 .card.dream .card-seal{width:clamp(21px,3.25vw,40px);top:6px;right:6px;transform:none}
 .card.dream::after{content:"";position:absolute;z-index:1;right:2px;top:2px;width:clamp(30px,4.1vw,48px);height:clamp(34px,4.4vw,52px);border-left:1px solid #ba94553d;border-bottom:1px solid #ba945541;background:linear-gradient(120deg,#2422215c,#101413a6);pointer-events:none}
-@media(max-width:700px) and (orientation:portrait){
+@media(max-width:1024px) and (orientation:portrait){
  .card.dream .card-seal{width:clamp(22px,6.2vw,34px);top:5px;right:5px}
 }
 
 /* Fit the same four uncut photographs to one shared width on portrait phones. */
 .portal-artwork{display:contents}
-@media(max-width:700px) and (orientation:portrait){
+@media(max-width:1024px) and (orientation:portrait){
  .screen{grid-template-rows:auto minmax(0,1fr) auto}
  .portal-artwork{
    --art-gap:5px;
@@ -447,8 +447,42 @@ body{background:radial-gradient(ellipse at 22% 8%,#75462e69,transparent 46%),rad
  .hero .hero-copy{width:53%}
  .hero h1{font-size:clamp(17px,calc(var(--shared-width)*.063),26px)}
 }
-@media(max-width:700px) and (orientation:portrait) and (max-height:715px){
+@media(max-width:1024px) and (orientation:portrait) and (max-height:715px){
  .portal-artwork{--hero-min:144px}
  .portal-artwork .hero .hero-copy{width:56%}
  .portal-artwork .hero .hero-intro{font-size:10px}
+}
+
+/* Keep the full concert frame and original access posters in every host. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:1024px) and (orientation:portrait){
+ .screen{width:100%;height:100dvh;margin:0 auto;grid-template-rows:auto minmax(0,1fr) auto}
+ .portal-artwork{
+  --hero-min:126px;
+  --shared-width:min(100cqw,calc((100cqh - 3 * var(--art-gap))/2.208),calc((100cqh - 3 * var(--art-gap) - var(--hero-min))/1.833));
+ }
+ .portal-artwork .hero .hero-copy{width:54%;min-width:0;padding:3px 4px 3px 1px;gap:0}
+ .portal-artwork .hero .portal-label{gap:3px;min-width:0;max-width:100%}
+ .portal-artwork .hero .portal-label .emblem{width:clamp(13px,calc(var(--shared-width)*.075),26px);flex:none}
+ .portal-artwork .hero h1{font-size:clamp(11px,calc(var(--shared-width)*.062),25px);letter-spacing:-.055em}
+ .portal-artwork .hero .hero-lead{font-size:clamp(10px,calc(var(--shared-width)*.038),15px);margin-bottom:3px}
+ .portal-artwork .hero .hero-intro{font-size:clamp(9px,calc(var(--shared-width)*.035),13px);line-height:1.13;margin:1px 0 0;text-wrap:initial}
+ .card.dream .card-seal{width:clamp(18px,calc(var(--shared-width)*.082),34px)}
+}
+@media (max-width:1024px) and (orientation:portrait) and (max-height:625px){
+ .portal-artwork .hero .hero-copy{width:57%}
+ .portal-artwork .hero .hero-intro{font-size:9px}
+}
+@media (min-width:1025px), (orientation:landscape){
+ .screen{
+  width:min(100%,1700px,calc((100dvh - clamp(91px,13dvh,127px))*1.68));
+  height:auto;min-height:0;margin:clamp(4px,2dvh,18px) auto 0;
+  grid-template-rows:auto auto auto auto;
+ }
+ .hero{aspect-ratio:8/3}
+ .hero .hero-panorama img{object-fit:contain;object-position:center}
+ .cards{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto;align-items:start}
+ .card{width:100%;height:auto;max-height:none;aspect-ratio:540/329;place-self:start stretch}
+ .card.tribu{aspect-ratio:539/329}
+ .card.poseidon{aspect-ratio:541/329}
 }
