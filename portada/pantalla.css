@@ -626,3 +626,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .footer .cta{width:clamp(285px,35vw,640px);min-height:clamp(45px,5.45dvh,59px);font-size:clamp(15px,1.25vw,25px)}
  .footer .community,.footer .age{font-size:clamp(14px,1.06vw,21px)}
 }
+
+/* Use the full browser height on desktop, not a vertically centered block. */
+@media (min-width:1025px) and (min-height:540px){
+ .screen{
+  height:100dvh;margin-block:0;
+  padding-top:var(--safe-top);padding-bottom:var(--safe-bottom);
+  align-content:stretch;
+  grid-template-rows:auto minmax(0,1fr) auto auto;
+ }
+}
