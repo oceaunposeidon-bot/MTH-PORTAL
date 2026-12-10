@@ -6,6 +6,22 @@
 <link rel="preload" as="image" href="portada/afiches-con-sellos.webp">
 <link rel="stylesheet" href="portada/pantalla.css?v=44">
 <script defer src="https://telegram.org/js/telegram-web-app.js"></script><script defer src="portada/pantalla.js?v=20"></script>
+<style id="portal-titulo-posicion">
+/* El título y su reseña respiran arriba, en el lado libre de la foto. */
+.hero .hero-copy{
+ position:absolute;inset:20% 0 auto auto;height:auto;
+ padding-block:0;justify-content:flex-start
+}
+@media(min-width:1025px) and (min-height:540px){
+ .hero .hero-copy{inset-block-start:22%;width:44%}
+}
+@media(max-width:1024px) and (orientation:portrait){
+ .portal-artwork .hero .hero-copy{inset-block-start:5%;padding-block:0}
+}
+@media(orientation:landscape) and (max-height:460px){
+ .hero .hero-copy{inset-block-start:10%}
+}
+</style>
 </head><body><main class="screen">
 <header class="masthead"><span class="brand"><svg class="brand-seal" viewBox="29 15 122 122" aria-hidden="true" focusable="false"><image href="portada/sellos.webp" width="602" height="446"/></svg><span>MTH <b>PORTAL</b></span></span><div class="flags" role="img" aria-label="Banderas de Colombia, Perú, México, Argentina, Chile, Ecuador, Venezuela, Bolivia, Paraguay, Uruguay, República Dominicana, Puerto Rico, Cuba, Panamá, Costa Rica, Guatemala, El Salvador, Honduras, Nicaragua, España, Guinea Ecuatorial, Brasil, Portugal"><span title="Colombia" aria-hidden="true">🇨🇴</span><span title="Perú" aria-hidden="true">🇵🇪</span><span title="México" aria-hidden="true">🇲🇽</span><span title="Argentina" aria-hidden="true">🇦🇷</span><span title="Chile" aria-hidden="true">🇨🇱</span><span title="Ecuador" aria-hidden="true">🇪🇨</span><span title="Venezuela" aria-hidden="true">🇻🇪</span><span title="Bolivia" aria-hidden="true">🇧🇴</span><span title="Paraguay" aria-hidden="true">🇵🇾</span><span title="Uruguay" aria-hidden="true">🇺🇾</span><span title="República Dominicana" aria-hidden="true">🇩🇴</span><span title="Puerto Rico" aria-hidden="true">🇵🇷</span><span title="Cuba" aria-hidden="true">🇨🇺</span><span title="Panamá" aria-hidden="true">🇵🇦</span><span title="Costa Rica" aria-hidden="true">🇨🇷</span><span title="Guatemala" aria-hidden="true">🇬🇹</span><span title="El Salvador" aria-hidden="true">🇸🇻</span><span title="Honduras" aria-hidden="true">🇭🇳</span><span title="Nicaragua" aria-hidden="true">🇳🇮</span><span title="España" aria-hidden="true">🇪🇸</span><span title="Guinea Ecuatorial" aria-hidden="true">🇬🇶</span><span title="Brasil" aria-hidden="true">🇧🇷</span><span title="Portugal" aria-hidden="true">🇵🇹</span></div><span class="motto">¡Todo depende de ti!</span></header>
 <div class="portal-artwork">
