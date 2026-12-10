@@ -80,28 +80,15 @@
  box-sizing:border-box;isolation:isolate;z-index:1;
  padding:0
 }
-.hero .hero-copy::before{
- content:"";position:absolute;inset:-12px -12px -13px auto;width:min(calc(100% + 24px),clamp(500px,32vw,670px));z-index:-1;pointer-events:none;
- border:1px solid #e6bc8559;border-radius:3px;
- background:linear-gradient(155deg,#392719a8,#132223c6 70%,#173031bc);
- box-shadow:0 0 25px #f2ad5d21,inset 0 0 24px #ffffff0b
-}
-.hero .hero-copy::after{
- content:"";position:absolute;inset:-12px -12px auto auto;width:min(calc(100% + 24px),clamp(500px,32vw,670px));height:2px;z-index:0;pointer-events:none;
- background:linear-gradient(90deg,transparent,#e4b176dc 37%,#ffe5bfee 78%,transparent);
- box-shadow:0 0 10px #e3a75a51
-}
+
+
 .hero .hero-copy .hero-lead{color:#ffd69c}
 .hero .hero-copy .hero-intro{color:#f5e7d1;line-height:1.24}
 @media(max-width:1024px) and (orientation:portrait){
- .portal-artwork .hero .hero-copy::before{inset:-3px -3px -3px auto;width:calc(100% + 6px)}
- .portal-artwork .hero .hero-copy::after{inset:-3px -3px auto auto;width:calc(100% + 6px)}
+
+
  .portal-artwork .hero .hero-copy .hero-lead{font-size:clamp(9px,3vw,15px);margin-bottom:0}
  .portal-artwork .hero .hero-copy .hero-intro{line-height:1.12;margin-top:3px}
-}
-@media(orientation:landscape) and (max-height:460px){
- .hero .hero-copy::before{inset:-4px -5px -4px auto}
- .hero .hero-copy::after{inset:-4px -5px auto auto}
 }
 </style>
 </head><body><main class="screen">
@@ -109,7 +96,7 @@
 <div class="portal-artwork">
 <section class="hero" aria-labelledby="portal-title">
 <div class="hero-copy">
-<div class="portal-label"><svg class="emblem" viewBox="29 15 122 122" aria-hidden="true" focusable="false"><clipPath id="clip-29-15"><rect x="29" y="15" width="122" height="122"/></clipPath><image clip-path="url(#clip-29-15)" href="portada/sellos.webp" width="602" height="446"/></svg><h1 id="portal-title">MTH Portal</h1></div>
+<div class="portal-label"><h1 id="portal-title">MTH Portal</h1></div>
 <p class="hero-lead">Tu próxima escena empieza aquí.</p><p class="hero-intro">Muestra lo que haces en Mega Tribu, explora las membresías de Poseidón y conecta con la comunidad de Dream Team.</p>
 </div>
 <div class="hero-art hero-panorama"><img src="portada/tarima-dije-fino.webp" width="2048" height="768" fetchpriority="high" alt=""></div>
