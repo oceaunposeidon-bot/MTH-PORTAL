@@ -62,6 +62,48 @@
  .portal-artwork .hero .hero-copy{inset-block-start:2.5%;inset-inline-end:2%;padding:0}
 }
 </style>
+<style id="portal-pantalla-escenario">
+/* Luz del escenario solo en el lado de la marquesina. */
+.hero::after{
+ content:"";position:absolute;inset:0 0 0 54%;z-index:0;pointer-events:none;
+ background:
+  radial-gradient(ellipse at 76% 11%,#ffc48653 0,transparent 50%),
+  linear-gradient(128deg,transparent 32%,#ffd2921d 39%,#ffc27a22 45%,transparent 60%),
+  radial-gradient(ellipse at 91% 69%,#4da9b444 0,transparent 57%),
+  radial-gradient(circle at 91% 27%,#ffe5bccc 0 2px,#fcbc6970 4px,transparent 14px),
+  radial-gradient(circle at 12% 42%,#ffd59994 0 2px,#ffae5c45 3px,transparent 12px),
+  radial-gradient(circle at 89% 62%,#ffd1a188 0 1px,#ffba7449 3px,transparent 12px),
+  radial-gradient(circle at 6% 75%,#ffe4b877 0 1px,#ffb36633 3px,transparent 10px);
+ mask-image:linear-gradient(90deg,transparent,#000 18%)
+}
+.hero .hero-copy{
+ box-sizing:border-box;isolation:isolate;z-index:1;
+ padding:0
+}
+.hero .hero-copy::before{
+ content:"";position:absolute;inset:-12px -12px -13px auto;width:min(calc(100% + 24px),clamp(500px,32vw,670px));z-index:-1;pointer-events:none;
+ border:1px solid #e6bc8559;border-radius:3px;
+ background:linear-gradient(155deg,#392719a8,#132223c6 70%,#173031bc);
+ box-shadow:0 0 25px #f2ad5d21,inset 0 0 24px #ffffff0b
+}
+.hero .hero-copy::after{
+ content:"";position:absolute;inset:-12px -12px auto auto;width:min(calc(100% + 24px),clamp(500px,32vw,670px));height:2px;z-index:0;pointer-events:none;
+ background:linear-gradient(90deg,transparent,#e4b176dc 37%,#ffe5bfee 78%,transparent);
+ box-shadow:0 0 10px #e3a75a51
+}
+.hero .hero-copy .hero-lead{color:#ffd69c}
+.hero .hero-copy .hero-intro{color:#f5e7d1;line-height:1.24}
+@media(max-width:1024px) and (orientation:portrait){
+ .portal-artwork .hero .hero-copy::before{inset:-3px -3px -3px auto;width:calc(100% + 6px)}
+ .portal-artwork .hero .hero-copy::after{inset:-3px -3px auto auto;width:calc(100% + 6px)}
+ .portal-artwork .hero .hero-copy .hero-lead{font-size:clamp(9px,3vw,15px);margin-bottom:0}
+ .portal-artwork .hero .hero-copy .hero-intro{line-height:1.12;margin-top:3px}
+}
+@media(orientation:landscape) and (max-height:460px){
+ .hero .hero-copy::before{inset:-4px -5px -4px auto}
+ .hero .hero-copy::after{inset:-4px -5px auto auto}
+}
+</style>
 </head><body><main class="screen">
 <header class="masthead"><span class="brand"><svg class="brand-seal" viewBox="29 15 122 122" aria-hidden="true" focusable="false"><image href="portada/sellos.webp" width="602" height="446"/></svg><span>MTH <b>PORTAL</b></span></span><div class="flags" role="img" aria-label="Banderas de Colombia, Perú, México, Argentina, Chile, Ecuador, Venezuela, Bolivia, Paraguay, Uruguay, República Dominicana, Puerto Rico, Cuba, Panamá, Costa Rica, Guatemala, El Salvador, Honduras, Nicaragua, España, Guinea Ecuatorial, Brasil, Portugal, Estados Unidos, Canadá, Francia, Italia y Reino Unido"><span title="Colombia" aria-hidden="true">🇨🇴</span><span title="Perú" aria-hidden="true">🇵🇪</span><span title="México" aria-hidden="true">🇲🇽</span><span title="Argentina" aria-hidden="true">🇦🇷</span><span title="Chile" aria-hidden="true">🇨🇱</span><span title="Ecuador" aria-hidden="true">🇪🇨</span><span title="Venezuela" aria-hidden="true">🇻🇪</span><span title="Bolivia" aria-hidden="true">🇧🇴</span><span title="Paraguay" aria-hidden="true">🇵🇾</span><span title="Uruguay" aria-hidden="true">🇺🇾</span><span title="República Dominicana" aria-hidden="true">🇩🇴</span><span title="Puerto Rico" aria-hidden="true">🇵🇷</span><span title="Cuba" aria-hidden="true">🇨🇺</span><span title="Panamá" aria-hidden="true">🇵🇦</span><span title="Costa Rica" aria-hidden="true">🇨🇷</span><span title="Guatemala" aria-hidden="true">🇬🇹</span><span title="El Salvador" aria-hidden="true">🇸🇻</span><span title="Honduras" aria-hidden="true">🇭🇳</span><span title="Nicaragua" aria-hidden="true">🇳🇮</span><span title="España" aria-hidden="true">🇪🇸</span><span title="Guinea Ecuatorial" aria-hidden="true">🇬🇶</span><span title="Brasil" aria-hidden="true">🇧🇷</span><span title="Portugal" aria-hidden="true">🇵🇹</span><span title="Estados Unidos" aria-hidden="true">🇺🇸</span><span title="Canadá" aria-hidden="true">🇨🇦</span><span title="Francia" aria-hidden="true">🇫🇷</span><span title="Italia" aria-hidden="true">🇮🇹</span><span title="Reino Unido" aria-hidden="true">🇬🇧</span></div><span class="motto">¡Todo depende de ti!</span></header>
 <div class="portal-artwork">
