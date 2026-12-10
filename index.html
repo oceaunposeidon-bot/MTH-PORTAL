@@ -22,13 +22,33 @@
  .hero .hero-copy{inset-block-start:10%}
 }
 </style>
+<style id="portal-ancho-titulo-banderas">
+.masthead .flags{
+ display:flex;flex-wrap:wrap;justify-content:center;align-content:center;
+ column-gap:clamp(3px,.54vw,10px);row-gap:3px;line-height:1.04
+}
+.masthead .flags>span{flex:none}
+.hero .hero-intro{max-width:min(100%,32ch)}
+@media(min-width:1025px) and (min-height:540px){
+ .screen{width:min(98vw,2280px,285dvh)}
+ .hero .hero-copy{width:38%;inset-block-start:20%}
+ .hero h1{font-size:clamp(37px,min(5.05vw,9dvh),76px)}
+ .hero .hero-lead{font-size:clamp(15px,min(1.95vw,3.25dvh),25px)}
+ .hero .hero-intro{font-size:clamp(14px,min(1.65vw,2.65dvh),22px)}
+}
+@media(max-width:1024px) and (orientation:portrait){
+ .masthead .flags{column-gap:4px;row-gap:3px;font-size:clamp(9px,2.95vw,16px)}
+ .portal-artwork .hero h1{font-size:clamp(14px,6.15vw,31px)}
+ .portal-artwork .hero .hero-copy{width:50%;inset-inline-end:0}
+}
+</style>
 </head><body><main class="screen">
-<header class="masthead"><span class="brand"><svg class="brand-seal" viewBox="29 15 122 122" aria-hidden="true" focusable="false"><image href="portada/sellos.webp" width="602" height="446"/></svg><span>MTH <b>PORTAL</b></span></span><div class="flags" role="img" aria-label="Banderas de Colombia, Perú, México, Argentina, Chile, Ecuador, Venezuela, Bolivia, Paraguay, Uruguay, República Dominicana, Puerto Rico, Cuba, Panamá, Costa Rica, Guatemala, El Salvador, Honduras, Nicaragua, España, Guinea Ecuatorial, Brasil, Portugal"><span title="Colombia" aria-hidden="true">🇨🇴</span><span title="Perú" aria-hidden="true">🇵🇪</span><span title="México" aria-hidden="true">🇲🇽</span><span title="Argentina" aria-hidden="true">🇦🇷</span><span title="Chile" aria-hidden="true">🇨🇱</span><span title="Ecuador" aria-hidden="true">🇪🇨</span><span title="Venezuela" aria-hidden="true">🇻🇪</span><span title="Bolivia" aria-hidden="true">🇧🇴</span><span title="Paraguay" aria-hidden="true">🇵🇾</span><span title="Uruguay" aria-hidden="true">🇺🇾</span><span title="República Dominicana" aria-hidden="true">🇩🇴</span><span title="Puerto Rico" aria-hidden="true">🇵🇷</span><span title="Cuba" aria-hidden="true">🇨🇺</span><span title="Panamá" aria-hidden="true">🇵🇦</span><span title="Costa Rica" aria-hidden="true">🇨🇷</span><span title="Guatemala" aria-hidden="true">🇬🇹</span><span title="El Salvador" aria-hidden="true">🇸🇻</span><span title="Honduras" aria-hidden="true">🇭🇳</span><span title="Nicaragua" aria-hidden="true">🇳🇮</span><span title="España" aria-hidden="true">🇪🇸</span><span title="Guinea Ecuatorial" aria-hidden="true">🇬🇶</span><span title="Brasil" aria-hidden="true">🇧🇷</span><span title="Portugal" aria-hidden="true">🇵🇹</span></div><span class="motto">¡Todo depende de ti!</span></header>
+<header class="masthead"><span class="brand"><svg class="brand-seal" viewBox="29 15 122 122" aria-hidden="true" focusable="false"><image href="portada/sellos.webp" width="602" height="446"/></svg><span>MTH <b>PORTAL</b></span></span><div class="flags" role="img" aria-label="Banderas de Colombia, Perú, México, Argentina, Chile, Ecuador, Venezuela, Bolivia, Paraguay, Uruguay, República Dominicana, Puerto Rico, Cuba, Panamá, Costa Rica, Guatemala, El Salvador, Honduras, Nicaragua, España, Guinea Ecuatorial, Brasil, Portugal, Estados Unidos, Canadá, Francia, Italia y Reino Unido"><span title="Colombia" aria-hidden="true">🇨🇴</span><span title="Perú" aria-hidden="true">🇵🇪</span><span title="México" aria-hidden="true">🇲🇽</span><span title="Argentina" aria-hidden="true">🇦🇷</span><span title="Chile" aria-hidden="true">🇨🇱</span><span title="Ecuador" aria-hidden="true">🇪🇨</span><span title="Venezuela" aria-hidden="true">🇻🇪</span><span title="Bolivia" aria-hidden="true">🇧🇴</span><span title="Paraguay" aria-hidden="true">🇵🇾</span><span title="Uruguay" aria-hidden="true">🇺🇾</span><span title="República Dominicana" aria-hidden="true">🇩🇴</span><span title="Puerto Rico" aria-hidden="true">🇵🇷</span><span title="Cuba" aria-hidden="true">🇨🇺</span><span title="Panamá" aria-hidden="true">🇵🇦</span><span title="Costa Rica" aria-hidden="true">🇨🇷</span><span title="Guatemala" aria-hidden="true">🇬🇹</span><span title="El Salvador" aria-hidden="true">🇸🇻</span><span title="Honduras" aria-hidden="true">🇭🇳</span><span title="Nicaragua" aria-hidden="true">🇳🇮</span><span title="España" aria-hidden="true">🇪🇸</span><span title="Guinea Ecuatorial" aria-hidden="true">🇬🇶</span><span title="Brasil" aria-hidden="true">🇧🇷</span><span title="Portugal" aria-hidden="true">🇵🇹</span><span title="Estados Unidos" aria-hidden="true">🇺🇸</span><span title="Canadá" aria-hidden="true">🇨🇦</span><span title="Francia" aria-hidden="true">🇫🇷</span><span title="Italia" aria-hidden="true">🇮🇹</span><span title="Reino Unido" aria-hidden="true">🇬🇧</span></div><span class="motto">¡Todo depende de ti!</span></header>
 <div class="portal-artwork">
 <section class="hero" aria-labelledby="portal-title">
 <div class="hero-copy">
 <div class="portal-label"><svg class="emblem" viewBox="29 15 122 122" aria-hidden="true" focusable="false"><clipPath id="clip-29-15"><rect x="29" y="15" width="122" height="122"/></clipPath><image clip-path="url(#clip-29-15)" href="portada/sellos.webp" width="602" height="446"/></svg><h1 id="portal-title">MTH Portal</h1></div>
-<p class="hero-lead">Tu próxima escena empieza aquí.</p><p class="hero-intro">Conoce la comunidad hispana de creadores. Muestra lo que haces y descubre las membresías de Poseidón Oceanus.</p>
+<p class="hero-lead">Tu próxima escena empieza aquí.</p><p class="hero-intro">Muestra lo que haces en Mega Tribu, explora las membresías de Poseidón y conecta con la comunidad de Dream Team.</p>
 </div>
 <div class="hero-art hero-panorama"><img src="portada/tarima-dije-fino.webp" width="2048" height="768" fetchpriority="high" alt=""></div>
 </section>
