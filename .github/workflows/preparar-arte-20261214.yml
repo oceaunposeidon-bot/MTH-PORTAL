@@ -1,0 +1,28 @@
+name: Preparar arte aprobado
+on:
+  push:
+    branches:
+      - publicacion-arte-20261214
+    paths:
+      - .github/workflows/preparar-arte-20261214.yml
+permissions:
+  contents: write
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Transferir y verificar imágenes
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p portada .publicacion-arte
+          curl --fail --silent --show-error --location --retry 2 'https://pikaso.cdnpk.net/private/production/6370761922/4014037946.webp?token=exp=1797552000~hmac=e36c86e9a9477a33f04a1fa670aefea7f14566c5c9b2c67eb343930818a37df2' -o portada/tarima-dije-fino.webp
+          curl --fail --silent --show-error --location --retry 2 'https://pikaso.cdnpk.net/private/production/6370762524/4014038222.webp?token=exp=1797552000~hmac=6fbefc3398d729ec726d625547e928252fd5108c265253130ba22c1ceee82790' -o .publicacion-arte/oceanus-santorini-final.webp
+          printf '%s\n' '4414ccadc8b99aa0e5bfe5c076a3e7b42b30e0eca552138caa2f7dd83a67dd8f  portada/tarima-dije-fino.webp' 'd399d28cf7ccfb9723b8f002023f7ab581ac2c9d595c22512667ee9846433669  .publicacion-arte/oceanus-santorini-final.webp' | sha256sum -c -
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add portada/tarima-dije-fino.webp .publicacion-arte/oceanus-santorini-final.webp
+          git commit -m 'Transferir portadas aprobadas y verificadas'
+          git push origin HEAD:publicacion-arte-20261214
