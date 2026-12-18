@@ -1,0 +1,23 @@
+name: Importar fotografia del portal
+on:
+  push:
+    branches: [banner-cantantes-20261218]
+    paths: ['.github/workflows/importar-foto-portal.yml']
+permissions:
+  contents: write
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Guardar solamente la fotografia
+        env:
+          FOTO_URL: 'https://pikaso.cdnpk.net/private/production/6416872361/4033437284.png?token=exp=1797811200~hmac=4d11e927fcdab30ab9326b59028aabc0899b5621054a4bacc9c87bde39a84563'
+        run: |
+          curl --fail --location --silent --show-error --retry 2 "$FOTO_URL" --output portada/tarima-cantantes-20261218.png
+          python -c "from pathlib import Path; p=Path('portada/tarima-cantantes-20261218.png'); assert p.read_bytes().startswith(b'\\x89PNG\\r\\n\\x1a\\n')"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add portada/tarima-cantantes-20261218.png
+          git commit -m "Incorporar fotografia de las tres cantantes"
+          git push origin HEAD:banner-cantantes-20261218
