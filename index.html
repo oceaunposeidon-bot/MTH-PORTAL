@@ -147,17 +147,17 @@ body>main.screen{box-sizing:border-box;width:100%;max-width:none;height:100dvh;m
 @media (orientation:landscape) and (min-width:700px){
 body>main.screen{grid-template-rows:auto minmax(0,1fr) minmax(0,calc((100vw - 36px)*.203)) auto}
 .portal-artwork>.hero{container-type:size;background:#211d1b}
-.hero .hero-panorama{background:linear-gradient(90deg,#211d1b,#211d1b)}
-.hero .hero-panorama img{width:min(100%,calc(100cqh * 8 / 3));height:100%;object-fit:contain;object-position:left center;mask-image:linear-gradient(90deg,#000 0%,#000 65%,transparent 100%)}
+.hero .hero-panorama{background:#211d1b url("portada/tarima-dije-fino.webp") right center / auto 100% no-repeat}
+.hero .hero-panorama img{width:min(100%,calc(100cqh * 8 / 3));height:100%;object-fit:contain;object-position:left center;mask-image:linear-gradient(90deg,#000 0%,#000 75%,transparent 100%)}
 .hero::before{background:none}
-.hero .hero-copy{width:44%;max-width:44%;inset-inline-end:3%;padding:0}
+.hero .hero-copy{width:44%;max-width:44%;inset-inline-end:7%;padding:0;gap:8px}
 .hero .portal-label h1{font-size:clamp(25px,4vw,58px);letter-spacing:0}
-.hero .portal-label .emblem{width:clamp(30px,4vw,58px)}
+.hero .portal-label .emblem{width:clamp(30px,4vw,58px);clip-path:circle(48%)}
 .hero .hero-lead{font-size:clamp(15px,1.8vw,25px)}
-.hero .hero-intro{font-size:clamp(13px,1.4vw,20px)}
+.hero .hero-intro{font-size:clamp(13px,1.4vw,20px);max-width:43ch;text-wrap:balance;line-height:1.35}
 .masthead{grid-template-columns:auto minmax(0,1fr) auto;column-gap:10px}
 .masthead .brand-seal{width:clamp(26px,2.7vw,42px)}
-.masthead .flags{width:100%;flex-wrap:nowrap;justify-content:space-evenly;column-gap:0;font-size:clamp(11px,1.55vw,23px)}
+.masthead .flags{width:100%;flex-wrap:nowrap;justify-content:center;column-gap:clamp(2px,.32vw,6px);font-size:clamp(12px,1.8vw,26px)}
 .portal-artwork .cards .card{border:0;border-radius:0}
 .portal-artwork .cards .card .card-seal{width:clamp(32px,4.2vw,62px);top:7px;right:7px}
 }
