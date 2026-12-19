@@ -1,0 +1,46 @@
+name: Importar fotografía de la tarima
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/importar-tarima-20261218.yml']
+permissions:
+  contents: write
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Guardar fotografía en el repositorio
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error --max-time 45 --output portada/tarima-triangulacion.png 'https://pikaso.cdnpk.net/private/production/6424594631/4036751765.png?token=exp=1798070400~hmac=bd545b1c2a4eaae6ace856aacdc5e094fd143dca6b08faf20972477fd6308fef'
+          python - <<'PY'
+          from pathlib import Path
+          import struct
+          p = Path("portada/tarima-triangulacion.png")
+          data = p.read_bytes()
+          assert data[:8] == b'\x89PNG\r\n\x1a\n' and len(data)>100000, "No se recibió una imagen PNG válida"
+          w,h=struct.unpack(">II", data[16:24])
+          assert w/h>2.3 and w>=1500
+          f=Path("index.html")
+          s=f.read_text(encoding="utf-8")
+          old='src="portada/tarima-cantantes-20261218.png" width="1983" height="793"'
+          assert s.count(old)==1, "La portada cambió; se cancela la modificación"
+          s=s.replace(old,f'src="portada/tarima-triangulacion.png" width="{w}" height="{h}"')
+          oldbg='.hero .hero-panorama{background:#171414}'
+          assert s.count(oldbg)==1
+          s=s.replace(oldbg,'.hero .hero-panorama{background:linear-gradient(90deg,transparent 52%,#160e0833 78%,#160e0833),url("portada/tarima-triangulacion.png") right bottom / cover no-repeat}')
+          oldmask='mask-image:linear-gradient(90deg,#000 0%,#000 83%,transparent 100%)}'
+          assert s.count(oldmask)==1
+          s=s.replace(oldmask,'mask-image:linear-gradient(90deg,#000 0%,#000 85%,transparent 100%)}')
+          oldcopy='.hero .hero-copy{width:44%;max-width:44%;inset-inline-end:7%;padding:0;gap:8px}'
+          assert s.count(oldcopy)==1
+          s=s.replace(oldcopy,'.hero .hero-copy{width:44%;max-width:44%;inset-inline-end:7%;padding:0;gap:8px;text-shadow:0 2px 5px #180e08,0 1px 12px #180e08}')
+          f.write_text(s,encoding="utf-8")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- index.html portada/tarima-triangulacion.png
+          git commit -m "Integrar tarima panorámica y conservar las tarjetas"
+          git push origin HEAD:main
