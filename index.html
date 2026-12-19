@@ -178,6 +178,23 @@ body>main.screen{grid-template-rows:auto minmax(0,1fr) minmax(0,calc((100vw - 36
  .portal-artwork>.hero{width:100%;height:auto;aspect-ratio:3}
  .hero .hero-panorama img{object-fit:contain!important}
 }
+</style><style id="encaje-portal-original-20261219">
+/* No se altera ninguna fotografía ni el orden de las banderas. */
+.hero .hero-panorama{background:#0c0d0e!important;isolation:isolate}
+.hero .hero-panorama::before{content:""!important;display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;background:url("portada/banner-escena-definitiva.png") center center / cover no-repeat!important;mask-image:none!important;filter:blur(20px) brightness(.48)!important;transform:scale(1.07);z-index:-1!important;pointer-events:none}
+.hero .hero-panorama img{object-fit:contain!important;object-position:center!important;z-index:0}
+.masthead .brand-seal,.portal-artwork .card .card-seal{clip-path:circle(48%);border-radius:50%;filter:none}
+.portal-artwork .cards .card::before,.portal-artwork .cards .card::after{display:none!important}
+.portal-artwork .cards .card{position:relative;container-type:size;overflow:hidden}
+.portal-artwork .cards .card .desktop-art{position:absolute;inset:0;display:block;width:100%;height:100%;filter:none!important}
+.portal-artwork .cards .card .card-seal{position:absolute;z-index:3;top:max(5px,calc((100cqh - 100cqw * .609)/2 + 6px));right:max(5px,calc((100cqw - 100cqh * 1.64)/2 + 7px));transform:none;width:clamp(24px,3.3vw,51px)}
+@media(orientation:landscape) and (min-width:700px){
+ .masthead .flags{width:100%;max-width:none;justify-content:center;font-size:clamp(10px,1.43vw,22px);column-gap:clamp(2px,.35vw,6px)}
+ .portal-artwork .cards .card{border:1px solid #b69355;border-radius:2px}
+}
+@media(orientation:portrait) and (max-width:1024px){
+ .portal-artwork .cards .card .card-seal{width:clamp(12px,4vw,29px);top:3px;right:3px}
+}
 </style></head><body><main class="screen">
 <header class="masthead"><span class="brand"><svg class="brand-seal" viewBox="29 15 122 122" aria-hidden="true" focusable="false"><image href="portada/sellos.webp" width="602" height="446"/></svg><span>MTH <b>PORTAL</b></span></span><div class="flags" role="img" aria-label="Banderas de Colombia, Perú, México, Argentina, Chile, Ecuador, Venezuela, Bolivia, Paraguay, Uruguay, República Dominicana, Puerto Rico, Cuba, Panamá, Costa Rica, Guatemala, El Salvador, Honduras, Nicaragua, España, Guinea Ecuatorial, Brasil, Portugal, Estados Unidos, Canadá, Francia, Italia y Reino Unido"><span title="Colombia" aria-hidden="true">🇨🇴</span><span title="Perú" aria-hidden="true">🇵🇪</span><span title="México" aria-hidden="true">🇲🇽</span><span title="Argentina" aria-hidden="true">🇦🇷</span><span title="Chile" aria-hidden="true">🇨🇱</span><span title="Ecuador" aria-hidden="true">🇪🇨</span><span title="Venezuela" aria-hidden="true">🇻🇪</span><span title="Bolivia" aria-hidden="true">🇧🇴</span><span title="Paraguay" aria-hidden="true">🇵🇾</span><span title="Uruguay" aria-hidden="true">🇺🇾</span><span title="República Dominicana" aria-hidden="true">🇩🇴</span><span title="Puerto Rico" aria-hidden="true">🇵🇷</span><span title="Cuba" aria-hidden="true">🇨🇺</span><span title="Panamá" aria-hidden="true">🇵🇦</span><span title="Costa Rica" aria-hidden="true">🇨🇷</span><span title="Guatemala" aria-hidden="true">🇬🇹</span><span title="El Salvador" aria-hidden="true">🇸🇻</span><span title="Honduras" aria-hidden="true">🇭🇳</span><span title="Nicaragua" aria-hidden="true">🇳🇮</span><span title="España" aria-hidden="true">🇪🇸</span><span title="Guinea Ecuatorial" aria-hidden="true">🇬🇶</span><span title="Brasil" aria-hidden="true">🇧🇷</span><span title="Portugal" aria-hidden="true">🇵🇹</span><span title="Estados Unidos" aria-hidden="true">🇺🇸</span><span title="Canadá" aria-hidden="true">🇨🇦</span><span title="Francia" aria-hidden="true">🇫🇷</span><span title="Italia" aria-hidden="true">🇮🇹</span><span title="Reino Unido" aria-hidden="true">🇬🇧</span></div><span class="motto">¡Todo depende de ti!</span></header>
 <div class="portal-artwork">
