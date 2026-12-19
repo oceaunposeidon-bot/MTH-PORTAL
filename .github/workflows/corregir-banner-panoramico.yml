@@ -1,0 +1,81 @@
+name: Corregir banner panorámico
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/corregir-banner-panoramico.yml']
+permissions:
+  contents: write
+jobs:
+  portada:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preparar únicamente la franja superior
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --quiet pillow
+          curl --fail --location --silent --show-error --max-time 45 -o /tmp/portada.png 'https://pikaso.cdnpk.net/private/production/6425201252/4037007565.png?token=exp=1798070400~hmac=4d39e3d8afbd578adc17603a1f6ccbe701704ce332fc4b9e668aeb5635aad867'
+          python - <<'PY'
+          from PIL import Image,ImageDraw,ImageFilter
+          from pathlib import Path
+          import re
+          im=Image.open('/tmp/portada.png').convert('RGB')
+          W,H=im.size
+          assert W>=1500 and 1.7<W/H<1.9
+          sx,sy=W/1648,H/928
+          y0,y1=round(50*sy),round(533*sy)
+          hero=im.crop((0,y0,W,y1))
+          # Sustituir solamente el distintivo de la nueva fotografía por el sello institucional existente.
+          seal=Image.open('portada/sellos.webp').convert('RGB')
+          assert seal.width==602 and seal.height==446
+          seal=seal.crop((29,15,151,137))
+          d=round(142*sx)
+          seal=seal.resize((d,d),Image.Resampling.LANCZOS)
+          mask=Image.new('L',(d,d),0)
+          ImageDraw.Draw(mask).ellipse((1,1,d-2,d-2),fill=255)
+          mask=mask.filter(ImageFilter.GaussianBlur(.65*sx))
+          cx,cy=round(989*sx),round(137*sy)-y0
+          hero.paste(seal,(cx-d//2,cy-d//2),mask)
+          dst=Path('portada/banner-panoramico-final.webp')
+          hero.save(dst,quality=94,method=6)
+          f=Path('index.html')
+          s=f.read_text(encoding='utf-8');old=s
+          assert s.count('<svg class="hero-adaptado"')==1
+          s=re.sub(r'<svg class="hero-adaptado"[\s\S]*?</svg>\s*</svg>\s*</section>', '</section>',s,count=1)
+          # La expresión anterior termina en los dos cierres consecutivos del bloque exterior.
+          assert 'class="hero-adaptado"' not in s and 'id="portal-caption"' not in s
+          s=re.sub(r'<script>document.addEventListener\(\'DOMContentLoaded\',\(\)=>\{const hero=document.querySelector\(\'\.hero\'\),svg=document.querySelector\(\'\.hero-adaptado\'\);[\s\S]*?</script>','',s,count=1)
+          s=s.replace('src="portada/banner-final-20261219.png" width="1672" height="941"',f'src="portada/banner-panoramico-final.webp" width="{hero.width}" height="{hero.height}"')
+          assert s.count('src="portada/banner-panoramico-final.webp"')==1
+          css="""<style id="banner-aprobado-20261219">
+          .hero .hero-copy{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);padding:0!important;margin:0!important;white-space:nowrap;pointer-events:none}
+          .portal-artwork>.hero{background:#080f15!important}
+          .hero::before,.hero::after,.hero .hero-panorama::before,.hero .hero-panorama::after{display:none!important}
+          .hero .hero-panorama{inset:0!important;width:100%!important;height:100%!important;background:none!important;mask-image:none!important}
+          .hero .hero-panorama img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center 12%!important;mask-image:none!important;filter:none!important;visibility:visible!important}
+          @media (orientation:landscape) and (min-width:700px){
+           html,body{margin:0;width:100%;height:100%;overflow:hidden}
+           body>main.screen{width:100%;max-width:none;height:100dvh;margin:0;grid-template-rows:auto minmax(0,1fr) minmax(0,min(calc((100vw - 36px)*.203),43dvh)) auto;align-content:stretch}
+           .portal-artwork>.hero{height:100%;min-height:0;aspect-ratio:auto;position:relative;overflow:hidden}
+           .portal-artwork .cards .card{width:100%;height:100%;border:1px solid #b69355;border-radius:2px}
+           .portal-artwork .cards .card .card-seal{top:5px;right:5px;width:clamp(24px,3vw,46px)}
+          }
+          @media (orientation:portrait) and (max-width:1024px){
+           .portal-artwork>.hero{width:100%;height:auto;aspect-ratio:3.41}
+           .hero .hero-panorama img{object-fit:contain!important}
+          }
+          </style>"""
+          s,n=re.subn(r'<style id="banner-aprobado-20261219">[\s\S]*?</style>',lambda _:css,s,count=1);assert n==1
+          for pattern in [r'<nav class="cards"[\s\S]*?</nav>',r'<header class="masthead"[\s\S]*?</header>',r'<footer class="footer"[\s\S]*?</footer>']:
+              assert re.search(pattern,old).group()==re.search(pattern,s).group()
+          f.write_text(s,encoding='utf-8')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- index.html portada/banner-panoramico-final.webp
+          git commit -m "Reemplazar montaje por una franja panoramica continua"
+          git push origin HEAD:main
