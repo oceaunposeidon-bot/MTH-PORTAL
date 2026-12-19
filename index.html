@@ -166,15 +166,19 @@ body>main.screen{grid-template-rows:auto minmax(0,1fr) minmax(0,calc((100vw - 36
 .portal-artwork>.hero{background:#080f15!important}
 .hero::before,.hero::after,.hero .hero-panorama::before,.hero .hero-panorama::after{display:none!important}
 .hero .hero-panorama{inset:0!important;width:100%!important;height:100%!important;background:none!important;mask-image:none!important}
-.hero .hero-panorama img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center top!important;mask-image:none!important;filter:none!important}
+.hero .hero-panorama img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center!important;mask-image:none!important;filter:none!important}
+.hero .hero-adaptado{display:none}
 @media (orientation:landscape) and (min-width:700px){
-  html,body{margin:0;width:100%;height:100%;overflow:hidden}
-  body>main.screen{width:100%;max-width:none;height:100dvh;margin:0;grid-template-rows:auto minmax(0,1.5fr) minmax(0,1fr) auto;align-content:stretch}
-  .portal-artwork>.hero{height:100%;min-height:0;aspect-ratio:auto}
+ html,body{margin:0;width:100%;height:100%;overflow:hidden}
+ body>main.screen{width:100%;max-width:none;height:100dvh;margin:0;grid-template-rows:auto minmax(0,1fr) minmax(0,min(calc((100vw - 36px)*.203),43dvh)) auto;align-content:stretch}
+ .portal-artwork>.hero{height:100%;min-height:0;aspect-ratio:auto;position:relative;overflow:hidden}
+ .hero .hero-panorama img{visibility:hidden}
+ .hero .hero-adaptado{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+ .portal-artwork .cards .card{width:100%;height:100%;border:1px solid #b69355;border-radius:2px}
+ .portal-artwork .cards .card .card-seal{top:5px;right:5px;width:clamp(24px,3vw,46px)}
 }
 @media (orientation:portrait) and (max-width:1024px){
-  .portal-artwork>.hero{width:100%;height:auto;aspect-ratio:16/9}
-  .hero .hero-panorama img{object-fit:contain!important}
+ .portal-artwork>.hero{width:100%;height:auto;aspect-ratio:16/9}
 }
 </style></head><body><main class="screen">
 <header class="masthead"><span class="brand"><svg class="brand-seal" viewBox="29 15 122 122" aria-hidden="true" focusable="false"><image href="portada/sellos.webp" width="602" height="446"/></svg><span>MTH <b>PORTAL</b></span></span><div class="flags" role="img" aria-label="Banderas de Colombia, Perú, México, Argentina, Chile, Ecuador, Venezuela, Bolivia, Paraguay, Uruguay, República Dominicana, Puerto Rico, Cuba, Panamá, Costa Rica, Guatemala, El Salvador, Honduras, Nicaragua, España, Guinea Ecuatorial, Brasil, Portugal, Estados Unidos, Canadá, Francia, Italia y Reino Unido"><span title="Colombia" aria-hidden="true">🇨🇴</span><span title="Perú" aria-hidden="true">🇵🇪</span><span title="México" aria-hidden="true">🇲🇽</span><span title="Argentina" aria-hidden="true">🇦🇷</span><span title="Chile" aria-hidden="true">🇨🇱</span><span title="Ecuador" aria-hidden="true">🇪🇨</span><span title="Venezuela" aria-hidden="true">🇻🇪</span><span title="Bolivia" aria-hidden="true">🇧🇴</span><span title="Paraguay" aria-hidden="true">🇵🇾</span><span title="Uruguay" aria-hidden="true">🇺🇾</span><span title="República Dominicana" aria-hidden="true">🇩🇴</span><span title="Puerto Rico" aria-hidden="true">🇵🇷</span><span title="Cuba" aria-hidden="true">🇨🇺</span><span title="Panamá" aria-hidden="true">🇵🇦</span><span title="Costa Rica" aria-hidden="true">🇨🇷</span><span title="Guatemala" aria-hidden="true">🇬🇹</span><span title="El Salvador" aria-hidden="true">🇸🇻</span><span title="Honduras" aria-hidden="true">🇭🇳</span><span title="Nicaragua" aria-hidden="true">🇳🇮</span><span title="España" aria-hidden="true">🇪🇸</span><span title="Guinea Ecuatorial" aria-hidden="true">🇬🇶</span><span title="Brasil" aria-hidden="true">🇧🇷</span><span title="Portugal" aria-hidden="true">🇵🇹</span><span title="Estados Unidos" aria-hidden="true">🇺🇸</span><span title="Canadá" aria-hidden="true">🇨🇦</span><span title="Francia" aria-hidden="true">🇫🇷</span><span title="Italia" aria-hidden="true">🇮🇹</span><span title="Reino Unido" aria-hidden="true">🇬🇧</span></div><span class="motto">¡Todo depende de ti!</span></header>
@@ -184,7 +188,23 @@ body>main.screen{grid-template-rows:auto minmax(0,1fr) minmax(0,calc((100vw - 36
 <div class="portal-label"><svg class="emblem" viewBox="29 15 122 122" aria-hidden="true" focusable="false"><image href="portada/sellos.webp" width="602" height="446"/></svg><h1 id="portal-title">MTH Portal</h1></div>
 <p class="hero-lead">Tu próxima escena empieza aquí.</p><p class="hero-intro">Muestra lo que haces en Mega Tribu, explora las membresías de Poseidón y conecta con la comunidad de Dream Team.</p>
 </div>
-<div class="hero-art hero-panorama"><img src="portada/banner-final-20261219.png" width="1672" height="941" fetchpriority="high" alt="Tres cantantes interpretando música en vivo sobre una tarima"></div>
+<div class="hero-art hero-panorama"><img src="portada/banner-final-20261219.png" width="1672" height="941" fetchpriority="high" alt="Tres cantantes interpretando música en vivo sobre una tarima"></div><svg class="hero-adaptado" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3600 941" aria-hidden="true">
+<defs>
+ <linearGradient id="portal-fondo" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#071219"/><stop offset=".48" stop-color="#10232d"/><stop offset="1" stop-color="#202e3a"/></linearGradient>
+ <linearGradient id="portal-crowd-fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="white" stop-opacity="0"/><stop offset=".38" stop-color="white" stop-opacity=".65"/><stop offset=".72" stop-color="white"/></linearGradient>
+ <mask id="portal-crowd-mask" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#portal-crowd-fade)"/></mask>
+ <clipPath id="portal-scene-clip"><path d="M0 0H900V154H1060V220H1165V332H1672V941H0Z"/></clipPath>
+ <linearGradient id="portal-scene-fade" x1="0" x2="1"><stop offset="0" stop-color="white"/><stop offset=".79" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+ <mask id="portal-scene-mask" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#portal-scene-fade)"/></mask>
+</defs>
+<rect id="portal-base" width="3600" height="941" fill="url(#portal-fondo)"/>
+<svg id="portal-crowd" x="1250" y="0" width="2350" height="941" viewBox="1300 332 372 609" preserveAspectRatio="xMidYMid slice" mask="url(#portal-crowd-mask)"><image href="portada/banner-final-20261219.png" width="1672" height="941"/></svg>
+<g clip-path="url(#portal-scene-clip)" mask="url(#portal-scene-mask)"><image href="portada/banner-final-20261219.png" width="1672" height="941"/></g>
+<svg id="portal-caption" x="1960" y="118" width="1530" height="662" viewBox="0 0 762 330" preserveAspectRatio="xMidYMid meet">
+ <svg x="152" y="0" width="610" height="330" viewBox="1062 0 610 330" overflow="hidden"><image href="portada/banner-final-20261219.png" width="1672" height="941"/></svg>
+ <svg x="10" y="20" width="120" height="120" viewBox="29 15 122 122"><image href="portada/sellos.webp" width="602" height="446"/></svg>
+</svg>
+</svg>
 </section>
 <nav class="cards" aria-label="Accesos principales"><a class="card tribu" href="https://oceaunposeidon-bot.github.io/MEGA-TRIBU-HISPANA-MINI-APP-OFICIAL/" aria-label="Mega Tribu Hispana · Talentos"><svg class="card-image desktop-art" viewBox="18 0 539 329" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><clipPath id="arte-wide-tribu"><rect x="18" y="0" width="539" height="329"/></clipPath><image clip-path="url(#arte-wide-tribu)" href="portada/afiches-con-sellos.webp" width="1671" height="329"/></svg><svg class="card-seal" viewBox="29 15 122 122" aria-hidden="true"><image href="portada/sellos.webp" width="602" height="446"/></svg></a><a class="card poseidon" href="https://oceaunposeidon-bot.github.io/POSEIDON-OCEANUS-MINI-APP-OFICIAL/" aria-label="Poseidón Oceanus · Membresías"><svg class="card-image desktop-art" viewBox="565 0 541 329" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><clipPath id="arte-wide-poseidon"><rect x="565" y="0" width="541" height="329"/></clipPath><image clip-path="url(#arte-wide-poseidon)" href="portada/afiches-con-sellos.webp" width="1671" height="329"/></svg><svg class="card-seal" viewBox="324 153 124 124" aria-hidden="true"><image href="portada/sellos.webp" width="602" height="446"/></svg></a><a class="card dream" href="https://t.me/DreamTeamSinFronteras" data-telegram aria-label="Dream Team · Comunidad"><svg class="card-image desktop-art" viewBox="1115 0 540 329" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><clipPath id="arte-wide-dream"><rect x="1115" y="0" width="540" height="329"/></clipPath><image clip-path="url(#arte-wide-dream)" href="portada/afiches-con-sellos.webp" width="1671" height="329"/></svg><svg class="card-seal" viewBox="396 296 114 116" aria-hidden="true"><image href="portada/sellos.webp" width="602" height="446"/></svg></a></nav>
 </div>
@@ -195,4 +215,4 @@ body>main.screen{grid-template-rows:auto minmax(0,1fr) minmax(0,calc((100vw - 36
 </footer>
 </main>
 
-</body></html>
+<script>document.addEventListener('DOMContentLoaded',()=>{const hero=document.querySelector('.hero'),svg=document.querySelector('.hero-adaptado');if(!hero||!svg)return;const layout=()=>{const w=hero.clientWidth,h=hero.clientHeight;if(!w||!h)return;const v=w/h*941;svg.setAttribute('viewBox','0 0 '+v+' 941');const base=svg.querySelector('#portal-base'),crowd=svg.querySelector('#portal-crowd'),cap=svg.querySelector('#portal-caption');base.setAttribute('width',v);const x=Math.min(1250,v*.36);crowd.setAttribute('x',x);crowd.setAttribute('width',Math.max(1,v-x));const cw=Math.min(v*.48,Math.max(1,v-1320)),ch=cw*330/762;cap.setAttribute('width',cw);cap.setAttribute('height',ch);cap.setAttribute('x',v-cw-v*.018);cap.setAttribute('y',Math.max(36,(941-ch)*.32));};layout();if(window.ResizeObserver)new ResizeObserver(layout).observe(hero);window.addEventListener('resize',layout);},{once:true});</script></body></html>
