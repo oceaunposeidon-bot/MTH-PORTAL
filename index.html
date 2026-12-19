@@ -166,10 +166,10 @@ body>main.screen{grid-template-rows:auto minmax(0,1fr) minmax(0,calc((100vw - 36
 .portal-artwork>.hero{background:#080f15!important}
 .hero::before,.hero::after,.hero .hero-panorama::before,.hero .hero-panorama::after{display:none!important}
 .hero .hero-panorama{inset:0!important;width:100%!important;height:100%!important;background:none!important;mask-image:none!important}
-.hero .hero-panorama img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center 12%!important;mask-image:none!important;filter:none!important;visibility:visible!important}
+.hero .hero-panorama img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center!important;mask-image:none!important;filter:none!important;visibility:visible!important}
 @media (orientation:landscape) and (min-width:700px){
  html,body{margin:0;width:100%;height:100%;overflow:hidden}
- body>main.screen{width:100%;max-width:none;height:100dvh;margin:0;grid-template-rows:auto minmax(0,1fr) minmax(0,min(calc((100vw - 36px)*.203),43dvh)) auto;align-content:stretch}
+ body>main.screen{width:100%;max-width:none;height:100dvh;margin:0;grid-template-rows:auto minmax(0,1.38fr) minmax(0,1fr) auto;align-content:stretch}
  .portal-artwork>.hero{height:100%;min-height:0;aspect-ratio:auto;position:relative;overflow:hidden}
  .portal-artwork .cards .card{width:100%;height:100%;border:1px solid #b69355;border-radius:2px}
  .portal-artwork .cards .card .card-seal{top:5px;right:5px;width:clamp(24px,3vw,46px)}
