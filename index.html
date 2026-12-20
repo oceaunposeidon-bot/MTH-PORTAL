@@ -1,211 +1,79 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8">
+<html lang="es">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b1011"><title>MTH Portal</title>
+<meta name="theme-color" content="#131211">
 <meta name="description" content="El futuro de los talentos hispanos. Talentos, membresías y comunidad.">
-<link rel="preload" as="image" href="portada/afiches-con-sellos.webp">
-<link rel="stylesheet" href="portada/pantalla.css?v=44">
-<script defer src="https://telegram.org/js/telegram-web-app.js"></script><script defer src="portada/pantalla.js?v=20"></script>
-<style id="portal-titulo-posicion">
-/* El título y su reseña respiran arriba, en el lado libre de la foto. */
-.hero .hero-copy{
- position:absolute;inset:20% 0 auto auto;height:auto;
- padding-block:0;justify-content:flex-start
-}
-@media(min-width:1025px) and (min-height:540px){
- .hero .hero-copy{inset-block-start:22%;width:44%}
-}
-@media(max-width:1024px) and (orientation:portrait){
- .portal-artwork .hero .hero-copy{inset-block-start:5%;padding-block:0}
-}
-@media(orientation:landscape) and (max-height:460px){
- .hero .hero-copy{inset-block-start:10%}
-}
-</style>
-<style id="portal-ancho-titulo-banderas">
-.masthead .flags{
- display:flex;flex-wrap:wrap;justify-content:center;align-content:center;
- column-gap:clamp(3px,.54vw,10px);row-gap:3px;line-height:1.04
-}
-.masthead .flags>span{flex:none}
-.hero .hero-intro{max-width:min(100%,32ch)}
-@media(min-width:1025px) and (min-height:540px){
- .screen{width:min(98vw,2280px,285dvh)}
- .hero .hero-copy{width:38%;inset-block-start:20%}
- .hero h1{font-size:clamp(37px,min(5.05vw,9dvh),76px)}
- .hero .hero-lead{font-size:clamp(15px,min(1.95vw,3.25dvh),25px)}
- .hero .hero-intro{font-size:clamp(14px,min(1.65vw,2.65dvh),22px)}
-}
-@media(max-width:1024px) and (orientation:portrait){
- .masthead .flags{column-gap:4px;row-gap:3px;font-size:clamp(9px,2.95vw,16px)}
- .portal-artwork .hero h1{font-size:clamp(14px,6.15vw,31px)}
- .portal-artwork .hero .hero-copy{width:50%;inset-inline-end:0}
-}
-</style>
-<style id="portal-titulo-esquina">
-/* Anclar el bloque, sin modificar el tamaño ni el encuadre de la tarima. */
-.hero .hero-copy{
- inset-block-start:8%;inset-inline-end:3.2%;height:auto;
- padding:0;align-items:flex-end;text-align:right
-}
-.hero .hero-copy .hero-intro,.hero .hero-copy .hero-lead{text-align:right}
-@media(min-width:1025px) and (min-height:540px){
- .hero .hero-copy{width:42%}
-}
-@media(min-width:1025px) and (max-width:1550px){
- .hero .hero-copy{inset-inline-end:1%}
-}
-@media(orientation:landscape) and (max-width:1024px){
- .hero .hero-copy{inset-inline-end:1.8%}
-}
-@media(max-width:1024px) and (orientation:portrait){
- .portal-artwork .hero .hero-copy{inset-block-start:2.5%;inset-inline-end:2%;padding:0}
-}
-</style>
-<style id="portal-pantalla-escenario">
-/* Luz del escenario solo en el lado de la marquesina. */
-.hero::after{
- content:"";position:absolute;inset:0 0 0 54%;z-index:0;pointer-events:none;
- background:
-  radial-gradient(ellipse at 76% 11%,#ffc48653 0,transparent 50%),
-  linear-gradient(128deg,transparent 32%,#ffd2921d 39%,#ffc27a22 45%,transparent 60%),
-  radial-gradient(ellipse at 91% 69%,#4da9b444 0,transparent 57%),
-  radial-gradient(circle at 91% 27%,#ffe5bccc 0 2px,#fcbc6970 4px,transparent 14px),
-  radial-gradient(circle at 12% 42%,#ffd59994 0 2px,#ffae5c45 3px,transparent 12px),
-  radial-gradient(circle at 89% 62%,#ffd1a188 0 1px,#ffba7449 3px,transparent 12px),
-  radial-gradient(circle at 6% 75%,#ffe4b877 0 1px,#ffb36633 3px,transparent 10px);
- mask-image:linear-gradient(90deg,transparent,#000 18%)
-}
-.hero .hero-copy{
- box-sizing:border-box;isolation:isolate;z-index:1;
- padding:0
-}
-
-
-.hero .hero-copy .hero-lead{color:#ffd69c}
-.hero .hero-copy .hero-intro{color:#f5e7d1;line-height:1.24}
-@media(max-width:1024px) and (orientation:portrait){
-
-
- .portal-artwork .hero .hero-copy .hero-lead{font-size:clamp(9px,3vw,15px);margin-bottom:0}
- .portal-artwork .hero .hero-copy .hero-intro{line-height:1.12;margin-top:3px}
-}
-</style>
-<style id="portada-renovada-20261214">
-@media(min-width:1025px) and (min-height:540px){
- .screen{width:100%;max-width:none;height:100dvh}
- .hero .hero-panorama img{width:100%;height:100%;object-fit:contain;object-position:left center;mask-image:linear-gradient(90deg,#000 0%,#000 77%,transparent 100%)}
- .hero .hero-copy{width:34%;inset-inline-end:2%;inset-block-start:8%;padding:clamp(12px,2vw,30px);border:1px solid #b69355;background:#101416df}
- .hero h1{font-size:clamp(28px,3.7vw,65px)}
-}
-</style>
-<style id="portal-ajuste-final">
-.hero .portal-label{gap:clamp(5px,.9vw,14px);align-items:center;justify-content:flex-end}
-.hero .portal-label .emblem{width:clamp(20px,2.8vw,44px);height:auto;flex:none}
-.hero .portal-label h1{white-space:nowrap}
-@media(min-width:1025px) and (min-height:540px){
- .hero .hero-copy{width:38%;padding:0;background:transparent;border:0}
- .hero h1{font-size:clamp(28px,3.45vw,56px)}
- .hero .hero-panorama img{mask-image:none;object-fit:contain;object-position:left center}
-}
-@media(max-width:1024px) and (orientation:portrait){
- .portal-artwork .hero .portal-label .emblem{width:clamp(14px,4.5vw,29px)}
- .portal-artwork .hero h1{font-size:clamp(14px,5.3vw,29px)}
-}
-</style>
-<!-- MTH-EDICION-FINAL INICIO -->
-
-<style id="correccion-ancho-documental">@media (orientation:landscape) and (min-width:700px){
-html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#090909}
-body>main.screen{box-sizing:border-box;width:100%;max-width:none;height:100dvh;margin:0;padding:3px clamp(6px,.65vw,10px);gap:clamp(4px,.7dvh,9px);grid-template-rows:auto minmax(0,1.05fr) minmax(0,1fr) auto;align-content:stretch;background:#0c0c0b}
-.screen::before{display:none}
-.masthead,.footer{background:#10100f;border-color:#b6935566}
-.masthead{min-height:clamp(25px,4.5dvh,42px);column-gap:clamp(5px,.7vw,12px)}
-.masthead .flags{font-size:clamp(9px,1.12vw,18px);column-gap:clamp(2px,.28vw,5px)}
-.portal-artwork{display:contents}
-.portal-artwork>.hero{width:100%;height:100%;aspect-ratio:auto;min-height:0;background:#141311;border:1px solid #ad8b55;box-shadow:none}
-.hero::after,.hero .hero-panorama::before{display:none}
-.hero .hero-panorama{inset:0;width:100%;height:100%;background:none}
-.hero .hero-panorama img{width:100%;height:100%;object-fit:cover;object-position:left center;mask-image:none;filter:none}
-.hero::before{background:linear-gradient(90deg,transparent 45%,#14131155 70%,#14131199 100%)}
-.hero .hero-copy{inset:50% 2% auto auto;transform:translateY(-50%);width:40%;max-width:40%;height:auto;padding:clamp(8px,1.1vw,18px);border:0;background:transparent;align-items:center;text-align:center;gap:4px}
-.hero .hero-copy .hero-lead,.hero .hero-copy .hero-intro{text-align:center}
-.hero .portal-label{justify-content:center;width:100%}
-.hero .portal-label h1{font-size:clamp(18px,2.35vw,38px);line-height:1.05}
-.hero .hero-lead{font-size:clamp(12px,1.55vw,24px)}
-.hero .hero-intro{font-size:clamp(11px,1.25vw,20px);max-width:100%;line-height:1.25}
-.portal-artwork>.cards{width:100%;height:100%;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:clamp(5px,.7vw,11px);padding:0;align-items:stretch}
-.portal-artwork .cards .card{width:100%;height:100%;max-height:none;aspect-ratio:auto;place-self:stretch;background:#10100f;overflow:hidden;border:1px solid #b69355;border-radius:4px}
-.card .desktop-art,.card.dream .desktop-art{display:block;width:100%;height:100%;filter:none;inset:0}
-.card .card-seal,.card.dream .card-seal{width:clamp(24px,3vw,46px);top:max(5px,calc((100cqh - 100cqw * .609)/2 + 6px));right:max(5px,calc((100cqw - 100cqh * 1.641)/2 + 7px));transform:none}
-.card.dream::after{display:none}
-.footer .cta{min-height:clamp(30px,5.4dvh,48px)}
-}</style>
-
-<!-- MTH-EDICION-FINAL FIN -->
-<style id="ajuste-final-proporciones">
-@media (orientation:landscape) and (min-width:700px){
-body>main.screen{grid-template-rows:auto minmax(0,1fr) minmax(0,calc((100vw - 36px)*.203)) auto}
-.portal-artwork>.hero{container-type:size;background:#211d1b}
-.hero .hero-panorama{background:linear-gradient(90deg,transparent 52%,#160e0833 78%,#160e0833),url("portada/tarima-triangulacion.png") right bottom / cover no-repeat}
-.hero .hero-panorama img{width:min(100%,calc(100cqh * 2.5));height:100%;object-fit:contain;object-position:left center;mask-image:linear-gradient(90deg,#000 0%,#000 85%,transparent 100%)}
-.hero::before{background:none}
-.hero .hero-copy{width:44%;max-width:44%;inset-inline-end:7%;padding:0;gap:8px;text-shadow:0 2px 5px #180e08,0 1px 12px #180e08}
-.hero .portal-label h1{font-size:clamp(25px,4vw,58px);letter-spacing:0}
-.hero .portal-label .emblem{width:clamp(30px,4vw,58px);clip-path:circle(48%)}
-.hero .hero-lead{font-size:clamp(15px,1.8vw,25px)}
-.hero .hero-intro{font-size:clamp(13px,1.4vw,20px);max-width:43ch;text-wrap:balance;line-height:1.35}
-.masthead{grid-template-columns:auto minmax(0,1fr) auto;column-gap:10px}
-.masthead .brand-seal{width:clamp(26px,2.7vw,42px)}
-.masthead .flags{width:100%;flex-wrap:nowrap;justify-content:center;column-gap:clamp(2px,.32vw,6px);font-size:clamp(12px,1.8vw,26px)}
-.portal-artwork .cards .card{border:0;border-radius:0}
-.portal-artwork .cards .card .card-seal{width:clamp(32px,4.2vw,62px);top:7px;right:7px}
-}
-</style><style id="banner-aprobado-20261219">
-.hero .hero-copy{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);padding:0!important;margin:0!important;white-space:nowrap;pointer-events:none}
-.portal-artwork>.hero{background:#080f15!important}
-.hero::before,.hero::after,.hero .hero-panorama::before,.hero .hero-panorama::after{display:none!important}
-.hero .hero-panorama{inset:0!important;width:100%!important;height:100%!important;background:none!important;mask-image:none!important}
-.hero .hero-panorama img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center!important;mask-image:none!important;filter:none!important;visibility:visible!important}
-@media (orientation:landscape) and (min-width:700px){
- html,body{margin:0;width:100%;height:100%;overflow:hidden}
- body>main.screen{width:100%;max-width:none;height:100dvh;margin:0;grid-template-rows:auto minmax(0,1.38fr) minmax(0,1fr) auto;align-content:stretch}
- .portal-artwork>.hero{height:100%;min-height:0;aspect-ratio:auto;position:relative;overflow:hidden}
- .portal-artwork .cards .card{width:100%;height:100%;border:1px solid #b69355;border-radius:2px}
- .portal-artwork .cards .card .card-seal{top:5px;right:5px;width:clamp(24px,3vw,46px)}
-}
-@media (orientation:portrait) and (max-width:1024px){
- .portal-artwork>.hero{width:100%;height:auto;aspect-ratio:3}
- .hero .hero-panorama img{object-fit:contain!important}
-}
-</style><style id="portal-proporciones-limpias">
-.hero .hero-panorama::before,.hero .hero-panorama::after{display:none!important}
-.hero .hero-panorama{background:#10100f!important}
-.portal-artwork .cards .card{position:relative;overflow:hidden;container-type:size}
-.portal-artwork .cards .card .desktop-art{position:absolute;inset:0;width:100%;height:100%;filter:none!important}
-.portal-artwork .cards .card .card-seal{width:clamp(24px,3vw,46px);height:auto;aspect-ratio:1;top:max(5px,calc((100cqh - 100cqw * .609)/2 + 5px));right:max(5px,calc((100cqw - 100cqh * 1.64)/2 + 5px));transform:none;clip-path:circle(49%)}
-@media(orientation:landscape) and (min-width:700px){
-body>main.screen{grid-template-rows:auto minmax(0,1fr) minmax(0,calc((100vw - 40px)*.203)) auto;gap:5px;padding:3px 6px}
-.portal-artwork>.hero{min-height:0}
-.masthead .flags{font-size:clamp(10px,1.35vw,21px);column-gap:clamp(2px,.3vw,5px);flex-wrap:nowrap}
-.masthead .brand-seal{aspect-ratio:1;height:auto;clip-path:circle(49%)}
-}
-</style></head><body><main class="screen">
-<header class="masthead"><span class="brand"><svg class="brand-seal" viewBox="29 15 122 122" aria-hidden="true" focusable="false"><image href="portada/sellos.webp" width="602" height="446"/></svg><span>MTH <b>PORTAL</b></span></span><div class="flags" role="img" aria-label="Banderas de Colombia, Perú, México, Argentina, Chile, Ecuador, Venezuela, Bolivia, Paraguay, Uruguay, República Dominicana, Puerto Rico, Cuba, Panamá, Costa Rica, Guatemala, Honduras, El Salvador, Nicaragua, España, Guinea Ecuatorial, Francia, Italia, Alemania, Reino Unido, Suiza, Brasil, Estados Unidos, Canadá"><span title="Colombia" aria-hidden="true">🇨🇴</span><span title="Perú" aria-hidden="true">🇵🇪</span><span title="México" aria-hidden="true">🇲🇽</span><span title="Argentina" aria-hidden="true">🇦🇷</span><span title="Chile" aria-hidden="true">🇨🇱</span><span title="Ecuador" aria-hidden="true">🇪🇨</span><span title="Venezuela" aria-hidden="true">🇻🇪</span><span title="Bolivia" aria-hidden="true">🇧🇴</span><span title="Paraguay" aria-hidden="true">🇵🇾</span><span title="Uruguay" aria-hidden="true">🇺🇾</span><span title="República Dominicana" aria-hidden="true">🇩🇴</span><span title="Puerto Rico" aria-hidden="true">🇵🇷</span><span title="Cuba" aria-hidden="true">🇨🇺</span><span title="Panamá" aria-hidden="true">🇵🇦</span><span title="Costa Rica" aria-hidden="true">🇨🇷</span><span title="Guatemala" aria-hidden="true">🇬🇹</span><span title="Honduras" aria-hidden="true">🇭🇳</span><span title="El Salvador" aria-hidden="true">🇸🇻</span><span title="Nicaragua" aria-hidden="true">🇳🇮</span><span title="España" aria-hidden="true">🇪🇸</span><span title="Guinea Ecuatorial" aria-hidden="true">🇬🇶</span><span title="Francia" aria-hidden="true">🇫🇷</span><span title="Italia" aria-hidden="true">🇮🇹</span><span title="Alemania" aria-hidden="true">🇩🇪</span><span title="Reino Unido" aria-hidden="true">🇬🇧</span><span title="Suiza" aria-hidden="true">🇨🇭</span><span title="Brasil" aria-hidden="true">🇧🇷</span><span title="Estados Unidos" aria-hidden="true">🇺🇸</span><span title="Canadá" aria-hidden="true">🇨🇦</span></div><span class="motto">¡Todo depende de ti!</span></header>
-<div class="portal-artwork">
+<title>MTH Portal</title>
+<link rel="preload" as="image" href="portada/v20261220/concierto.webp">
+<link rel="stylesheet" href="portada/v20261220/portal.css">
+<script defer src="https://telegram.org/js/telegram-web-app.js"></script>
+<script defer src="portada/pantalla.js?v=20"></script>
+</head>
+<body>
+<main class="screen">
+<header class="masthead">
+  <span class="brand">MTH Portal</span>
+  <div class="flags" role="img" aria-label="Banderas de Colombia, Perú, México, Argentina, Chile, Ecuador, Venezuela, Bolivia, Paraguay, Uruguay, República Dominicana, Puerto Rico, Cuba, Panamá, Costa Rica, Guatemala, Honduras, El Salvador, Nicaragua, España, Guinea Ecuatorial, Francia, Italia, Alemania, Reino Unido, Suiza, Brasil, Estados Unidos y Canadá">
+    <span class="flag" title="Colombia" style="--flag:0" aria-hidden="true"></span>
+    <span class="flag" title="Perú" style="--flag:1" aria-hidden="true"></span>
+    <span class="flag" title="México" style="--flag:2" aria-hidden="true"></span>
+    <span class="flag" title="Argentina" style="--flag:3" aria-hidden="true"></span>
+    <span class="flag" title="Chile" style="--flag:4" aria-hidden="true"></span>
+    <span class="flag" title="Ecuador" style="--flag:5" aria-hidden="true"></span>
+    <span class="flag" title="Venezuela" style="--flag:6" aria-hidden="true"></span>
+    <span class="flag" title="Bolivia" style="--flag:7" aria-hidden="true"></span>
+    <span class="flag" title="Paraguay" style="--flag:8" aria-hidden="true"></span>
+    <span class="flag" title="Uruguay" style="--flag:9" aria-hidden="true"></span>
+    <span class="flag" title="República Dominicana" style="--flag:10" aria-hidden="true"></span>
+    <span class="flag" title="Puerto Rico" style="--flag:11" aria-hidden="true"></span>
+    <span class="flag" title="Cuba" style="--flag:12" aria-hidden="true"></span>
+    <span class="flag" title="Panamá" style="--flag:13" aria-hidden="true"></span>
+    <span class="flag" title="Costa Rica" style="--flag:14" aria-hidden="true"></span>
+    <span class="flag" title="Guatemala" style="--flag:15" aria-hidden="true"></span>
+    <span class="flag" title="Honduras" style="--flag:16" aria-hidden="true"></span>
+    <span class="flag" title="El Salvador" style="--flag:17" aria-hidden="true"></span>
+    <span class="flag" title="Nicaragua" style="--flag:18" aria-hidden="true"></span>
+    <span class="flag" title="España" style="--flag:19" aria-hidden="true"></span>
+    <span class="flag" title="Guinea Ecuatorial" style="--flag:20" aria-hidden="true"></span>
+    <span class="flag" title="Francia" style="--flag:21" aria-hidden="true"></span>
+    <span class="flag" title="Italia" style="--flag:22" aria-hidden="true"></span>
+    <span class="flag" title="Alemania" style="--flag:23" aria-hidden="true"></span>
+    <span class="flag" title="Reino Unido" style="--flag:24" aria-hidden="true"></span>
+    <span class="flag" title="Suiza" style="--flag:25" aria-hidden="true"></span>
+    <span class="flag" title="Brasil" style="--flag:26" aria-hidden="true"></span>
+    <span class="flag" title="Estados Unidos" style="--flag:27" aria-hidden="true"></span>
+    <span class="flag" title="Canadá" style="--flag:28" aria-hidden="true"></span>
+  </div>
+</header>
 <section class="hero" aria-labelledby="portal-title">
-<div class="hero-copy">
-<div class="portal-label"><svg class="emblem" viewBox="29 15 122 122" aria-hidden="true" focusable="false"><image href="portada/sellos.webp" width="602" height="446"/></svg><h1 id="portal-title">MTH Portal</h1></div>
-<p class="hero-lead">Tu próxima escena empieza aquí.</p><p class="hero-intro">Muestra lo que haces en Mega Tribu, explora las membresías de Poseidón y conecta con la comunidad de Dream Team.</p>
-</div>
-<div class="hero-art hero-panorama"><img src="portada/banner-escena-definitiva.png" width="2172" height="724" fetchpriority="high" alt="Tres cantantes interpretando música en vivo sobre una tarima"></div></section>
-<nav class="cards" aria-label="Accesos principales"><a class="card tribu" href="https://oceaunposeidon-bot.github.io/MEGA-TRIBU-HISPANA-MINI-APP-OFICIAL/" aria-label="Mega Tribu Hispana · Talentos"><svg class="card-image desktop-art" viewBox="18 0 539 329" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><clipPath id="arte-wide-tribu"><rect x="18" y="0" width="539" height="329"/></clipPath><image clip-path="url(#arte-wide-tribu)" href="portada/afiches-con-sellos.webp" width="1671" height="329"/></svg><svg class="card-seal" viewBox="29 15 122 122" aria-hidden="true"><image href="portada/sellos.webp" width="602" height="446"/></svg></a><a class="card poseidon" href="https://oceaunposeidon-bot.github.io/POSEIDON-OCEANUS-MINI-APP-OFICIAL/" aria-label="Poseidón Oceanus · Membresías"><svg class="card-image desktop-art" viewBox="565 0 541 329" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><clipPath id="arte-wide-poseidon"><rect x="565" y="0" width="541" height="329"/></clipPath><image clip-path="url(#arte-wide-poseidon)" href="portada/afiches-con-sellos.webp" width="1671" height="329"/></svg><svg class="card-seal" viewBox="324 153 124 124" aria-hidden="true"><image href="portada/sellos.webp" width="602" height="446"/></svg></a><a class="card dream" href="https://t.me/DreamTeamSinFronteras" data-telegram aria-label="Dream Team · Comunidad"><svg class="card-image desktop-art" viewBox="1115 0 540 329" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><clipPath id="arte-wide-dream"><rect x="1115" y="0" width="540" height="329"/></clipPath><image clip-path="url(#arte-wide-dream)" href="portada/afiches-con-sellos.webp" width="1671" height="329"/></svg><svg class="card-seal" viewBox="396 296 114 116" aria-hidden="true"><image href="portada/sellos.webp" width="602" height="446"/></svg></a></nav>
-</div>
+  <div class="hero-photo"><img src="portada/v20261220/concierto.webp" width="2172" height="724" alt="Tres cantantes sobre una tarima, músicos y público en concierto" fetchpriority="high"></div>
+  <div class="hero-copy">
+    <h1 id="portal-title">MTH Portal</h1>
+    <p class="hero-lead">Tu próxima escena empieza aquí.</p>
+    <p class="hero-intro">Muestra lo que haces en Mega Tribu,<br class="desktop-break"> explora las membresías de Poseidón y conecta con la comunidad de Dream Team.</p>
+  </div>
+</section>
+<nav class="cards" aria-label="Accesos principales">
+  <a class="card" href="https://oceaunposeidon-bot.github.io/MEGA-TRIBU-HISPANA-MINI-APP-OFICIAL/">
+    <div class="card-photo"><img src="portada/v20261220/talentos.webp" alt="Creadores audiovisuales trabajando con una cámara" width="724" height="724"></div>
+    <div class="card-label"><span class="card-title">Mega Tribu Hispana</span><span class="card-subtitle">talentos</span></div>
+  </a>
+  <a class="card" href="https://oceaunposeidon-bot.github.io/POSEIDON-OCEANUS-MINI-APP-OFICIAL/">
+    <div class="card-photo"><img src="portada/v20261220/membresias.webp" alt="Personas compartiendo una tarjeta de membresía" width="724" height="724"></div>
+    <div class="card-label"><span class="card-title">Poseidón Oceanus</span><span class="card-subtitle">membresías</span></div>
+  </a>
+  <a class="card" href="https://t.me/DreamTeamSinFronteras" data-telegram>
+    <div class="card-photo"><img src="portada/v20261220/comunidad.webp" alt="Amigos conversando en una terraza" width="724" height="724"></div>
+    <div class="card-label"><span class="card-title">Dream Team</span><span class="card-subtitle">comunidad</span></div>
+  </a>
+</nav>
 <footer class="footer">
-<span class="community">Comunidad hispana</span>
-<a class="cta" data-telegram href="https://t.me/ApoloAureum_Bot?start=portal">Haz que tu talento se vea</a>
-<span class="age"><span class="age-label">Para mayores de 18 años</span></span>
+  <span class="community">Comunidad hispana para mayores de 18 años</span>
+  <a class="cta" data-telegram href="https://t.me/ApoloAureum_Bot?start=portal">Haz que tu talento se vea</a>
+  <span class="motto">Todo depende de ti</span>
 </footer>
 </main>
-
-</body></html>
+</body>
+</html>
